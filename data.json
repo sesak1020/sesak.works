@@ -1144,23 +1144,18 @@
     "items": [
       {
         "type": "local",
-        "src": "blob:null/12d2c08a-c933-49f7-897a-d77630985565",
-        "label": "울트라씨.mp4"
-      },
-      {
-        "type": "local",
-        "src": "blob:null/83c2067d-3a9a-4b42-812b-c6cee4bfcade",
+        "src": "./media/1796048413932___.mp4",
         "label": "레오.mp4"
       },
       {
         "type": "local",
-        "src": "blob:null/d3a7cd9d-c91b-4659-9a39-b1bf6add1608",
-        "label": "애프터페인 업로드용.mp4"
+        "src": "./media/1796048418743_____.mp4",
+        "label": "울트라씨.mp4"
       },
       {
         "type": "local",
-        "src": "blob:null/c7e80431-87e1-40c3-8f95-61aba18f4ee7",
-        "label": "스키다카라.mp4"
+        "src": "./media/1796048424905___________.mp4",
+        "label": "애프터페인 업로드용.mp4"
       }
     ]
   }
