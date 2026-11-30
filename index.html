@@ -940,6 +940,7 @@
       toolOptions: ['After Effects', 'Premiere Pro', 'Photoshop', 'Illustrator', 'Clip Studio'],
       pendingWipMedia: [],
       showreel: { items: [] },
+      pendingLocalFiles: {},
       tagOrder: ["pd", "motion", "compositing", "2d_animating", "design", "editing"],
       categoryOrders: {"__ALL__": ["proj-1795700481721", "proj-1795700396933", "proj-1795700361090", "proj-1795701415314", "proj-1795700329388", "proj-1795700309931", "proj-1795700344680", "proj-1795700197445", "proj-1795700166936", "proj-1795700150607", "proj-1795700136859", "proj-1795700081704", "proj-1795700065001", "proj-1795700027043", "proj-1795697673168", "proj-1795697643138", "proj-1795697618177", "proj-1795697593765", "proj-1795697391855", "proj-1795697358787", "proj-1795697192929", "proj-1795696907334", "proj-1795696859160", "proj-1795696831732", "proj-1795695859135", "proj-1795695891498", "proj-1795695930521", "proj-1795695966461", "proj-1795695986809", "proj-1795696779854", "proj-1795696760646", "proj-1795696742204", "proj-1795696729814", "proj-1795696804732", "proj-1795696714746", "proj-1795696692598", "proj-1795696221608", "proj-1795694699012", "proj-1795695819010", "proj-1795694662675", "proj-1795694636926", "proj-1795694598564", "proj-1795694566801", "proj-1795695759346", "proj-1795695731933", "proj-1795695714563"]},
       reorderMode: false,
@@ -2312,7 +2313,9 @@
       srFileInp.addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        srSrcInp.value = URL.createObjectURL(f);
+        const bUrl = URL.createObjectURL(f);
+        state.pendingLocalFiles[bUrl] = f;
+        srSrcInp.value = bUrl;
         srSrcInp.dataset.fileName = f.name;
         e.target.value = '';
       });
@@ -3201,6 +3204,7 @@
       files.forEach(file => {
         if (file.type.startsWith('video/')) {
           const url = URL.createObjectURL(file);
+          state.pendingLocalFiles[url] = file;
           state.pendingWipMedia.push({ mediaType: 'video', mediaSrc: url, fileName: file.name });
           renderWipAttachments();
         } else if (file.type.startsWith('image/')) {
@@ -3264,7 +3268,9 @@
     document.getElementById('ed-p-vfile').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      vsrcInput.value = URL.createObjectURL(file);
+      const blobUrl = URL.createObjectURL(file);
+      state.pendingLocalFiles[blobUrl] = file;
+      vsrcInput.value = blobUrl;
       if (!titleInput.value.trim()) {
         titleInput.value = file.name.replace(/\.[^/.]+$/, '');
       }
@@ -3894,8 +3900,20 @@
       });
     }
 
+    function normalizeRepoInput(raw) {
+      let s = (raw || '').trim();
+      s = s.replace(/^https?:\/\/(?:www\.)?github\.com\//i, '');
+      s = s.replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+      const parts = s.split('/').filter(Boolean);
+      return parts.length >= 2 ? (parts[0] + '/' + parts[1]) : s;
+    }
+
     async function publishToGitHub() {
-      const repo = ghRepoInp ? ghRepoInp.value.trim() : '';
+      const repo = normalizeRepoInput(ghRepoInp ? ghRepoInp.value : '');
+      if (ghRepoInp && repo && ghRepoInp.value.trim() !== repo) {
+        ghRepoInp.value = repo;
+        saveGhCfg();
+      }
       const branch = ghBranchInp ? (ghBranchInp.value.trim() || 'main') : 'main';
       const token = ghTokenInp ? ghTokenInp.value.trim() : '';
       if (!repo || !token) {
@@ -3911,6 +3929,74 @@
       if (btnTop) btnTop.disabled = true;
 
       try {
+        async function uploadFileToGitHub(fileObj) {
+          const cleanName = Date.now() + '_' + fileObj.name.replace(/[^A-Za-z0-9._-]/g, '_');
+          const filePath = 'media/' + cleanName;
+          const fApiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+          const buf = await fileObj.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          let bin = '';
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          const b64 = btoa(bin);
+          const upRes = await fetch(fApiUrl, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: `Upload ${cleanName}`,
+              content: b64,
+              branch: branch
+            })
+          });
+          if (!upRes.ok) {
+            const errJ = await upRes.json().catch(() => ({}));
+            throw new Error(errJ.message || `파일 업로드 실패 (${fileObj.name})`);
+          }
+          return './' + filePath;
+        }
+
+        // Auto-upload any local blob: files referenced in showreel, projects, or WIP media
+        const blobToRemote = {};
+        const candidateUrls = new Set();
+        getShowreelItems().forEach(it => { if (it.src && it.src.startsWith('blob:')) candidateUrls.add(it.src); });
+        state.projects.forEach(p => {
+          if (p.videoSource && p.videoSource.startsWith('blob:')) candidateUrls.add(p.videoSource);
+          (p.process || []).forEach(pr => { if (pr.mediaSrc && pr.mediaSrc.startsWith('blob:')) candidateUrls.add(pr.mediaSrc); });
+        });
+
+        let upCount = 0;
+        for (const bUrl of candidateUrls) {
+          const fObj = state.pendingLocalFiles[bUrl];
+          if (!fObj) continue;
+          if (fObj.size > 25 * 1024 * 1024) {
+            throw new Error(`${fObj.name} 크기가 25MB를 초과합니다. 대용량 영상은 YouTube 링크를 권장합니다.`);
+          }
+          upCount++;
+          if (btnDrawer) btnDrawer.textContent = `영상 업로드 중 (${upCount}/${candidateUrls.size})...`;
+          blobToRemote[bUrl] = await uploadFileToGitHub(fObj);
+        }
+
+        if (Object.keys(blobToRemote).length > 0) {
+          state.showreel = {
+            items: getShowreelItems().map(it => blobToRemote[it.src] ? { ...it, src: blobToRemote[it.src] } : it)
+          };
+          state.projects.forEach(p => {
+            if (p.videoSource && blobToRemote[p.videoSource]) p.videoSource = blobToRemote[p.videoSource];
+            (p.process || []).forEach(pr => {
+              if (pr.mediaSrc && blobToRemote[pr.mediaSrc]) pr.mediaSrc = blobToRemote[pr.mediaSrc];
+            });
+          });
+          saveState();
+          renderShowreelEditorList();
+          renderHomeShowreel();
+        }
+
         const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
         let sha = undefined;
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
@@ -3946,7 +4032,12 @@
         }
         showToast('GitHub에 게시 완료! 약 10~30초 후 게시용 사이트에 반영됩니다.');
       } catch (err) {
-        showToast('게시 실패: ' + (err.message || '저장소·토큰 권한을 확인해 주세요.'));
+        const msg = (err && err.message) ? err.message : '';
+        if (/failed to fetch|networkerror/i.test(msg)) {
+          showToast('GitHub 연결 차단/네트워크 오류입니다. 크롬·엣지에서 직접 열거나 data.json 저장 후 업로드해 주세요.');
+        } else {
+          showToast('게시 실패: ' + (msg || '저장소·토큰 권한을 확인해 주세요.'));
+        }
       } finally {
         if (btnDrawer) { btnDrawer.disabled = false; btnDrawer.textContent = '적용 및 GitHub에 즉시 게시'; }
         if (btnTop) btnTop.disabled = false;
@@ -3967,6 +4058,7 @@
         .then(liveData => {
           if (liveData && typeof liveData === 'object') {
             applyParsedState(liveData);
+            renderHomeShowreel();
             renderTagBar();
             renderProjects();
             renderStatusPage();
