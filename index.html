@@ -663,10 +663,16 @@
             <input id="ed-gh-token" type="password" placeholder="GitHub Token (ghp_...)"
               class="col-span-2 rounded-lg bg-navy border border-brand/50 px-3 py-2 text-xs text-ink focus:border-accent focus:outline-none" />
           </div>
-          <button id="btn-publish-github" type="button"
-            class="w-full rounded-lg bg-accent py-2.5 text-xs font-bold text-navy hover:bg-ink transition-colors">
-            적용 및 GitHub에 즉시 게시
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-pull-github" type="button"
+              class="rounded-lg bg-navy border border-accent/50 py-2.5 text-xs font-semibold text-accent hover:bg-brand/40 transition-colors">
+              GitHub 불러오기
+            </button>
+            <button id="btn-publish-github" type="button"
+              class="rounded-lg bg-accent py-2.5 text-xs font-bold text-navy hover:bg-ink transition-colors">
+              GitHub에 게시
+            </button>
+          </div>
           <p class="text-[11px] text-ink/60 leading-relaxed">토큰은 이 브라우저에만 저장되며, 게시 시 저장소의 data.json만 안전하게 업데이트됩니다.</p>
         </div>
 
@@ -2250,8 +2256,14 @@
       if (currentShowreelIdx >= items.length) currentShowreelIdx = 0;
       const cur = items[currentShowreelIdx];
       if (cur.type === 'local' && cur.src) {
+        let playSrc = cur.src;
+        if (playSrc.startsWith('./media/') && location.protocol === 'file:') {
+          const r = normalizeRepoInput(ghRepoInp ? ghRepoInp.value : '');
+          const b = ghBranchInp ? (ghBranchInp.value.trim() || 'main') : 'main';
+          if (r) playSrc = `https://raw.githubusercontent.com/${r}/${encodeURIComponent(b)}/${playSrc.slice(2)}`;
+        }
         const singleLoop = items.length === 1 ? 'loop' : '';
-        mediaWrap.innerHTML = `<video id="home-showreel-video" src="${cur.src}" autoplay ${state.soundOn ? '' : 'muted'} ${singleLoop} playsinline class="h-full w-full object-cover"></video>`;
+        mediaWrap.innerHTML = `<video id="home-showreel-video" src="${playSrc}" autoplay ${state.soundOn ? '' : 'muted'} ${singleLoop} playsinline class="h-full w-full object-cover"></video>`;
         mediaWrap.classList.remove('hidden');
         canvasEl.classList.add('hidden');
         const vidEl = document.getElementById('home-showreel-video');
@@ -3761,14 +3773,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.projects)) state.projects = parsed.projects;
-        if (Array.isArray(parsed.tagOrder)) state.tagOrder = parsed.tagOrder;
-        if (parsed.categoryOrders && typeof parsed.categoryOrders === 'object') state.categoryOrders = parsed.categoryOrders;
-        if (Array.isArray(parsed.slots)) state.slots = parsed.slots;
-        if (Array.isArray(parsed.notices)) state.notices = parsed.notices;
-        if (Array.isArray(parsed.mainCategories) && parsed.mainCategories.length > 0) MAIN_CATEGORIES = parsed.mainCategories;
-        if (parsed.customTagLabels && typeof parsed.customTagLabels === 'object') state.customTagLabels = parsed.customTagLabels;
-        if (Array.isArray(parsed.toolOptions)) state.toolOptions = parsed.toolOptions;
+        applyParsedState(parsed);
       } catch (e) {}
     }
 
@@ -3998,34 +4003,45 @@
         }
 
         const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
-        let sha = undefined;
-        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
-          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
-        });
-        if (getRes.ok) {
-          const getData = await getRes.json();
-          sha = getData.sha;
+        async function fetchFreshSha() {
+          const gRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            return gData.sha;
+          }
+          return undefined;
         }
+        let sha = await fetchFreshSha();
         const jsonText = JSON.stringify(buildPublishPayload(), null, 2);
         const utf8Bytes = new TextEncoder().encode(jsonText);
         let binStr = '';
         utf8Bytes.forEach(b => { binStr += String.fromCharCode(b); });
         const contentB64 = btoa(binStr);
 
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: 'Update portfolio data.json',
-            content: contentB64,
-            branch: branch,
-            ...(sha ? { sha } : {})
-          })
-        });
+        async function putDataJson(curSha) {
+          return fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: 'Update portfolio data.json',
+              content: contentB64,
+              branch: branch,
+              ...(curSha ? { sha: curSha } : {})
+            })
+          });
+        }
+        let putRes = await putDataJson(sha);
+        if (putRes.status === 409) {
+          sha = await fetchFreshSha();
+          putRes = await putDataJson(sha);
+        }
         if (!putRes.ok) {
           const errJson = await putRes.json().catch(() => ({}));
           throw new Error(errJson.message || `HTTP ${putRes.status}`);
@@ -4039,10 +4055,46 @@
           showToast('게시 실패: ' + (msg || '저장소·토큰 권한을 확인해 주세요.'));
         }
       } finally {
-        if (btnDrawer) { btnDrawer.disabled = false; btnDrawer.textContent = '적용 및 GitHub에 즉시 게시'; }
+        if (btnDrawer) { btnDrawer.disabled = false; btnDrawer.textContent = 'GitHub에 게시'; }
         if (btnTop) btnTop.disabled = false;
       }
     }
+
+    async function pullFromGitHub(silent) {
+      const repo = normalizeRepoInput(ghRepoInp ? ghRepoInp.value : '');
+      const branch = ghBranchInp ? (ghBranchInp.value.trim() || 'main') : 'main';
+      const token = ghTokenInp ? ghTokenInp.value.trim() : '';
+      if (!repo) {
+        if (!silent) showToast('먼저 GitHub 저장소(owner/repo)를 입력해 주세요.');
+        return;
+      }
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json?ref=${encodeURIComponent(branch)}&t=${Date.now()}`;
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const meta = await res.json();
+        const bin = atob((meta.content || '').replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const ghData = JSON.parse(new TextDecoder().decode(bytes));
+        applyParsedState(ghData);
+        saveState();
+        renderShowreelEditorList();
+        renderHomeShowreel();
+        renderEditorTags();
+        renderTagBar();
+        renderProjects();
+        renderStatusPage();
+        if (!silent) showToast('GitHub의 최신 데이터를 불러왔습니다.');
+      } catch (err) {
+        if (!silent) showToast('불러오기 실패: ' + (err.message || '저장소·토큰을 확인해 주세요.'));
+      }
+    }
+
+    const ghPullBtn = document.getElementById('btn-pull-github');
+    if (ghPullBtn) ghPullBtn.addEventListener('click', () => pullFromGitHub(false));
 
     const ghBtnDrawer = document.getElementById('btn-publish-github');
     const ghBtnTop = document.getElementById('btn-top-publish-github');
