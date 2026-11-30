@@ -969,7 +969,7 @@
         "other"
       ],
       "featured": false,
-      "publishedAt": "2024-03-10"
+      "publishedAt": ""
     }
   ],
   "tagOrder": [
@@ -1139,5 +1139,8 @@
     "Photoshop",
     "Illustrator",
     "Clip Studio"
-  ]
+  ],
+  "showreel": {
+    "items": []
+  }
 }

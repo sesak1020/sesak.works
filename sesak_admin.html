@@ -8,7 +8,8 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -21,7 +22,7 @@
             ink: '#EAF0F7',
           },
           fontFamily: {
-            sans: ['"Noto Sans KR"', '"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            sans: ['"Pretendard Variable"', '"Pretendard"', '"Plus Jakarta Sans"', '"Zen Kaku Gothic New"', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
           }
         }
@@ -68,23 +69,22 @@
 
       <!-- Top-Right Navigation + Language + Live Editor -->
       <div class="flex items-center gap-4 sm:gap-6 shrink-0">
-        <nav id="desktop-nav" class="hidden sm:flex items-center gap-5 text-[13px] font-semibold text-surface">
-          <button type="button" data-nav="home" class="nav-link py-1 transition-colors whitespace-nowrap">Home</button>
-          <button type="button" data-nav="work" class="nav-link py-1 transition-colors whitespace-nowrap">Work</button>
-          <button type="button" data-nav="about" class="nav-link py-1 transition-colors whitespace-nowrap">About</button>
-          <button type="button" data-nav="notice" class="nav-link py-1 transition-colors whitespace-nowrap">Notice</button>
-          <button type="button" data-nav="contact" class="nav-link py-1 transition-colors whitespace-nowrap">Contact</button>
+        <nav id="desktop-nav" class="hidden sm:flex items-center gap-6 text-[13px] font-medium text-surface">
+          <button type="button" data-nav="home" class="nav-link py-1.5 border-b-2 border-transparent transition-colors whitespace-nowrap">Home</button>
+          <button type="button" data-nav="work" class="nav-link py-1.5 border-b-2 border-transparent transition-colors whitespace-nowrap">Work</button>
+          <button type="button" data-nav="about" class="nav-link py-1.5 border-b-2 border-transparent transition-colors whitespace-nowrap">About</button>
+          <button type="button" data-nav="contact" class="nav-link py-1.5 border-b-2 border-transparent transition-colors whitespace-nowrap">Contact</button>
         </nav>
 
         <div class="hidden sm:block h-3.5 w-px bg-surface/15"></div>
 
-        <!-- KO / EN / JA Switcher -->
-        <div class="flex items-center gap-1 text-[11px] font-sans text-surface">
-          <button type="button" data-lang="ko" class="lang-btn px-1.5 py-0.5 rounded transition-colors">KO</button>
-          <span class="opacity-30">/</span>
+        <!-- KR / EN / JP Switcher -->
+        <div class="flex items-center gap-1 text-[11px] font-sans tracking-wide text-surface">
+          <button type="button" data-lang="ko" class="lang-btn px-1.5 py-0.5 rounded transition-colors">KR</button>
+          <span class="opacity-25">/</span>
           <button type="button" data-lang="en" class="lang-btn px-1.5 py-0.5 rounded transition-colors">EN</button>
-          <span class="opacity-30">/</span>
-          <button type="button" data-lang="ja" class="lang-btn px-1.5 py-0.5 rounded transition-colors">JA</button>
+          <span class="opacity-25">/</span>
+          <button type="button" data-lang="ja" class="lang-btn px-1.5 py-0.5 rounded transition-colors">JP</button>
         </div>
 
         <button id="btn-open-editor" type="button" title="실시간 수정 및 작업물 등록" aria-label="실시간 수정"
@@ -104,7 +104,6 @@
       <button type="button" data-nav="home" class="nav-link block w-full text-left py-2 text-sm">Home</button>
       <button type="button" data-nav="work" class="nav-link block w-full text-left py-2 text-sm">Work</button>
       <button type="button" data-nav="about" class="nav-link block w-full text-left py-2 text-sm">About</button>
-      <button type="button" data-nav="notice" class="nav-link block w-full text-left py-2 text-sm">Notice</button>
       <button type="button" data-nav="contact" class="nav-link block w-full text-left py-2 text-sm">Contact</button>
     </div>
   </header>
@@ -112,55 +111,52 @@
   <main class="flex-1 flex flex-col">
 
     <!-- ==================== VIEW 1: SEPARATE HOME (Showreel Stage + Editorial Copy) ==================== -->
-    <section id="view-home" class="flex-1 flex flex-col mx-auto w-full max-w-6xl px-5 pb-8 pt-2 sm:px-8 sm:pb-10">
-      <!-- Framed Cinema Showreel Stage inside #EAF0F7 Canvas -->
-      <div id="hero-showreel-box" class="relative flex-1 min-h-[520px] w-full overflow-hidden rounded-2xl bg-navy shadow-2xl border border-surface/10">
-        <canvas id="showreel-canvas" class="h-full w-full block absolute inset-0"></canvas>
+    <section id="view-home" class="flex-1 flex flex-col justify-center w-full pb-12 pt-2">
+      <!-- Option D: Clean 16:9 Showreel on Top + Unified Strip Below -->
+      <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div id="hero-showreel-box" class="relative aspect-video w-full overflow-hidden rounded-xl bg-navy border border-surface/10">
+          <canvas id="showreel-canvas" class="h-full w-full block absolute inset-0"></canvas>
+          <div id="home-showreel-media" class="hidden absolute inset-0 h-full w-full overflow-hidden"></div>
 
-        <!-- Soft Cinema Gradient -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-navy/25 to-transparent"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/15 to-transparent"></div>
-
-        <!-- Bottom-Left Main Copy, Sub Copy, and Clear CTA Hierarchy -->
-        <div class="absolute bottom-8 left-6 right-16 sm:left-12 sm:bottom-12 max-w-5xl z-10">
-          <p id="home-kicker" class="mb-3 text-[11px] sm:text-xs font-sans uppercase tracking-[0.12em] text-accent"></p>
-          <h1 class="break-keep tracking-tight text-ink">
-            <span id="home-headline-main" class="block text-[clamp(1.35rem,4vw,3.15rem)] font-bold leading-tight whitespace-nowrap"></span>
-            <span id="home-headline-sub" class="mt-1.5 sm:mt-2 block text-base sm:text-2xl font-medium leading-snug text-ink opacity-90"></span>
-          </h1>
-          <p id="home-subline" class="mt-6 sm:mt-7 text-xs sm:text-[15px] text-ink opacity-70 max-w-xl break-keep leading-relaxed"></p>
-
-          <div class="mt-7 flex flex-wrap items-center gap-6">
-            <button type="button" data-nav="work"
-              class="inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-navy hover:bg-ink transition-colors shadow-lg">
-              <span id="cta-work-label">작품 더보기</span>
-              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          <!-- Utility Controls (Sound + Fullscreen) at bottom-right -->
+          <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 flex items-center gap-2">
+            <button id="btn-sound-toggle" type="button" title="사운드 켜기/끄기" aria-label="사운드 켜기/끄기"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/65 backdrop-blur-md border border-white/20 text-white hover:bg-navy/90 transition-all">
+              <i id="icon-sound" data-lucide="volume-x" class="h-4 w-4"></i>
             </button>
-
-            <div class="flex items-center gap-4 text-sm font-medium">
-              <button type="button" data-nav="about"
-                class="text-ink opacity-80 hover:opacity-100 hover:text-accent underline-offset-4 hover:underline transition-all">
-                <span id="cta-about-label">프로필 더보기</span>
-              </button>
-              <span class="text-ink opacity-30">·</span>
-              <button type="button" data-nav="contact"
-                class="text-ink opacity-80 hover:opacity-100 hover:text-accent underline-offset-4 hover:underline transition-all">
-                <span id="cta-contact-label">문의하기</span>
-              </button>
-            </div>
+            <button id="btn-fullscreen-toggle" type="button" title="전체화면" aria-label="전체화면"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/65 backdrop-blur-md border border-white/20 text-white hover:bg-navy/90 transition-all">
+              <i id="icon-fullscreen" data-lucide="maximize" class="h-4 w-4"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Bottom-Right Minimal Reel Controls -->
-        <div class="absolute bottom-8 right-6 sm:bottom-12 sm:right-10 flex items-center gap-2 z-10">
-          <button id="btn-sound-toggle" type="button" title="사운드 켜기/끄기" aria-label="사운드 켜기/끄기"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-accent/35 text-ink hover:border-accent hover:text-accent transition-all">
-            <i id="icon-sound" data-lucide="volume-x" class="h-4 w-4"></i>
-          </button>
-          <button id="btn-fullscreen-toggle" type="button" title="전체화면" aria-label="전체화면 전환"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-accent/35 text-ink hover:border-accent hover:text-accent transition-all">
-            <i id="icon-fullscreen" data-lucide="maximize-2" class="h-4 w-4"></i>
-          </button>
+        <!-- Left-Aligned Editorial Copy + Clear Primary CTA Hierarchy directly below 16:9 Showreel -->
+        <div class="mt-6 sm:mt-8 max-w-3xl">
+          <p id="home-kicker" class="mb-2.5 text-[11px] sm:text-xs font-sans uppercase tracking-[0.16em] text-brand font-semibold"></p>
+          <h1 class="break-keep tracking-[-0.03em] text-surface text-[clamp(1.38rem,2.65vw,2.15rem)] font-bold leading-[1.3]">
+            <span id="home-headline-main" class="block"></span>
+            <span id="home-headline-sub" class="block text-surface/85"></span>
+          </h1>
+          <p id="home-subline" class="mt-3.5 text-xs sm:text-sm text-surface/65 max-w-xl break-keep leading-relaxed"></p>
+
+          <div class="mt-6 grid grid-cols-3 gap-2.5 w-full max-w-[450px]">
+            <button type="button" data-nav="work"
+              class="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-surface border border-surface px-3 text-xs sm:text-sm font-semibold text-ink hover:bg-brand hover:border-brand transition-colors whitespace-nowrap">
+              <span id="cta-work-label">작품 더보기</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd"/></svg>
+            </button>
+
+            <button type="button" data-nav="about"
+              class="inline-flex h-11 items-center justify-center rounded-lg bg-white/85 border border-surface/15 px-3 text-xs sm:text-sm font-semibold text-surface hover:border-brand hover:text-brand transition-colors whitespace-nowrap">
+              <span id="cta-about-label">프로필 더보기</span>
+            </button>
+
+            <button type="button" data-nav="contact"
+              class="inline-flex h-11 items-center justify-center rounded-lg bg-white/85 border border-surface/15 px-3 text-xs sm:text-sm font-semibold text-surface hover:border-brand hover:text-brand transition-colors whitespace-nowrap">
+              <span id="cta-contact-label">문의하기</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -169,10 +165,10 @@
     <div id="view-portfolio" class="hidden flex-1">
 
       <!-- 1. WORK (First thing clients/recruiters look for) -->
-      <section id="sec-work" class="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16 border-t border-surface/10">
+      <section id="sec-work" class="hidden mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between pb-1">
           <div>
-            <span class="block text-[11px] font-sans uppercase tracking-[0.12em] text-brand">01 · Selected Works</span>
+            <span class="block text-[11px] font-sans uppercase tracking-[0.16em] text-brand/85 font-semibold">Selected Works</span>
             <h2 id="work-heading" class="mt-3 text-2xl sm:text-3xl font-bold text-surface"></h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -208,17 +204,17 @@
       </section>
 
       <!-- 2. ABOUT (Who made those works + Career + Tools + Certification) -->
-      <section id="sec-about" class="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20 border-t border-surface/15 space-y-12">
+      <section id="sec-about" class="hidden mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24 space-y-12">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
           <div class="lg:col-span-7">
-            <span class="block text-[11px] font-sans uppercase tracking-[0.12em] text-brand">02 · Profile</span>
+            <span class="block text-[11px] font-sans uppercase tracking-[0.16em] text-brand/85 font-semibold">Profile</span>
             <h2 id="about-heading" class="mt-3 text-2xl sm:text-3xl font-bold text-surface"></h2>
             <div id="about-bio-wrap" class="mt-5 space-y-3.5 text-sm sm:text-base leading-relaxed text-surface break-keep"></div>
 
           </div>
 
           <div class="lg:col-span-5 space-y-4">
-            <div class="rounded-xl bg-white/80 border border-surface/15 p-6">
+            <div class="rounded-lg bg-white/85 border border-surface/12 p-6">
               <h3 id="tools-heading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold"></h3>
               <div class="mt-3.5 flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1.5 rounded-md bg-ink border border-surface/15 px-3 py-1.5 text-xs font-medium text-surface">
@@ -244,7 +240,7 @@
               </div>
             </div>
 
-            <div class="rounded-xl bg-white/80 border border-surface/15 p-6">
+            <div class="rounded-lg bg-white/85 border border-surface/12 p-6">
               <h3 id="cert-heading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold"></h3>
               <div class="mt-3 flex items-center gap-3 text-sm font-medium text-surface">
                 <span class="rounded bg-surface px-2 py-0.5 font-sans text-xs text-ink">2025</span>
@@ -255,170 +251,161 @@
         </div>
 
         <!-- Career History -->
-        <div class="rounded-xl bg-white/80 border border-surface/15 p-6 sm:p-7">
+        <div class="rounded-lg bg-white/85 border border-surface/12 p-6 sm:p-7">
           <h3 id="career-heading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold mb-2"></h3>
           <div id="career-list" class="divide-y divide-surface/10"></div>
         </div>
       </section>
 
       <!-- 3. NOTICE (Availability Slots & Guidelines right before Contact) -->
-      <section id="sec-notice" class="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20 border-t border-surface/15 space-y-10">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div id="page-notice-contact" class="hidden">
+      <section id="sec-contact" class="mx-auto w-full max-w-4xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24 space-y-8">
+        <!-- 1. Page Header: 의뢰 및 협업 문의 -->
+        <div>
+          <span class="block text-[11px] font-sans uppercase tracking-[0.16em] text-brand/85 font-semibold">Commission</span>
+          <h2 id="contact-heading" class="mt-3 text-2xl sm:text-3xl font-bold text-surface"></h2>
+          <p id="contact-desc" class="mt-3 text-sm text-surface/75 leading-relaxed break-keep"></p>
+        </div>
+
+        <!-- 2. Schedule & Notice (Monthly Slots + Notices) -->
+        <div id="sec-notice" class="space-y-5">
+          <div class="rounded-lg bg-white/85 border border-surface/12 p-4 sm:p-5">
+            <h4 id="slots-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold mb-3"></h4>
+            <div id="slots-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-3"></div>
+          </div>
+
+          <div class="rounded-lg bg-white/85 border border-surface/12 p-6 sm:p-7">
+            <h4 id="notices-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold mb-2"></h4>
+            <div id="notices-list" class="divide-y divide-surface/10"></div>
+          </div>
+        </div>
+
+        <!-- 3. Project Inquiry Form -->
+        <form id="contact-form" class="rounded-lg bg-white/85 border border-surface/12 p-6 sm:p-8 space-y-4">
+          <div id="contact-form-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold">PROJECT INQUIRY</div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label id="lbl-nick" for="c-nickname" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+              <input id="c-nickname" type="text" required
+                class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
+            </div>
+            <div>
+              <label id="lbl-contact-info" for="c-contact" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+              <input id="c-contact" type="text" required
+                class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label id="lbl-category" for="c-category" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+              <select id="c-category" required
+                class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none">
+              </select>
+            </div>
+            <div>
+              <label id="lbl-budget" for="c-budget" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+              <input id="c-budget" type="text"
+                class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+
           <div>
-            <span class="block text-[11px] font-sans uppercase tracking-[0.12em] text-brand">03 · Notice &amp; Schedule</span>
-            <h2 id="status-heading" class="mt-3 text-2xl sm:text-3xl font-bold text-surface"></h2>
+            <div id="lbl-schedule" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label id="lbl-start-date" for="c-start-date" class="block text-[11px] font-medium text-surface/65 mb-1"></label>
+                <input id="c-start-date" type="date"
+                  class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none" />
+              </div>
+              <div>
+                <label id="lbl-deadline" for="c-deadline" class="block text-[11px] font-medium text-surface/65 mb-1"></label>
+                <input id="c-deadline" type="date" required
+                  class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none" />
+              </div>
+            </div>
           </div>
-          <button type="button" data-nav="contact"
-            class="inline-flex items-center gap-2 rounded-lg bg-surface px-5 py-2.5 text-xs sm:text-sm font-semibold text-ink hover:bg-brand transition-colors self-start sm:self-auto">
-            <span id="status-cta-label"></span>
-            <i data-lucide="arrow-down" class="h-4 w-4"></i>
+
+          <div>
+            <label id="lbl-youtube" for="c-youtube" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="c-youtube" type="url"
+                class="flex-1 rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
+              <input id="c-ref-file" type="file" accept="image/*" class="hidden" />
+              <button id="btn-attach-contact-img" type="button"
+                class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink/55 border border-surface/12 px-3.5 py-2.5 text-xs font-semibold text-surface hover:border-brand hover:text-brand transition-colors shrink-0">
+                <i data-lucide="image" class="h-3.5 w-3.5"></i>
+                <span id="lbl-attach-img">이미지 첨부</span>
+              </button>
+            </div>
+            <p id="c-ref-file-name" class="mt-1 text-[11px] text-brand hidden"></p>
+          </div>
+
+          <div>
+            <label id="lbl-content" for="c-content" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
+            <textarea id="c-content" rows="4" required
+              class="w-full rounded-lg bg-ink/55 border border-surface/12 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none"></textarea>
+          </div>
+          <button type="submit"
+            class="inline-flex items-center gap-2 rounded-lg bg-surface px-6 py-3 text-sm font-semibold text-ink hover:bg-brand transition-colors">
+            <span id="btn-submit-label"></span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
           </button>
-        </div>
+        </form>
 
-        <div class="rounded-xl bg-white/80 border border-surface/15 p-6 sm:p-7">
-          <h3 id="slots-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold mb-4"></h3>
-          <div id="slots-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-3"></div>
-        </div>
+        <!-- 4. Direct Contact -->
+        <div class="rounded-lg bg-white/85 border border-surface/12 p-6 sm:p-7 space-y-3.5">
+          <div id="contact-direct-label" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold"></div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button id="btn-copy-email" type="button"
+              class="flex w-full items-center justify-between rounded-lg bg-ink/55 border border-surface/12 px-4 py-3 text-sm font-medium text-surface hover:border-brand transition-all">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <i data-lucide="mail" class="h-3.5 w-3.5 text-brand shrink-0"></i>
+                <span id="contact-email-display" class="font-sans text-brand font-semibold text-xs sm:text-sm truncate">skybluesprout1020@gmail.com</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-surface opacity-70 shrink-0 ml-2">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                <span id="copy-btn-label"></span>
+              </span>
+            </button>
 
-        <div class="rounded-xl bg-white/80 border border-surface/15 p-6 sm:p-7">
-          <h3 id="notices-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold mb-2"></h3>
-          <div id="notices-list" class="divide-y divide-surface/10"></div>
-        </div>
-      </section>
-
-      <!-- 4. CONTACT (Harmonized Light-Mist Editorial Style) -->
-      <section id="sec-contact" class="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20 border-t border-surface/15">
-        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
-            <div>
-              <span class="block text-[11px] font-sans uppercase tracking-[0.12em] text-brand font-semibold">04 · Contact</span>
-              <h2 id="contact-heading" class="mt-3 text-2xl sm:text-3xl font-bold text-surface"></h2>
-              <p id="contact-desc" class="mt-3 text-sm text-surface opacity-75 leading-relaxed break-keep"></p>
-            </div>
-
-            <div class="rounded-xl bg-white/80 border border-surface/15 p-6 space-y-3.5">
-              <div id="contact-direct-label" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold"></div>
-              <button id="btn-copy-email" type="button"
-                class="flex w-full items-center justify-between rounded-xl bg-ink/60 border border-surface/15 px-4 py-3 text-sm font-medium text-surface hover:border-brand transition-all">
-                <span class="inline-flex items-center gap-2 min-w-0">
-                  <i data-lucide="mail" class="h-3.5 w-3.5 text-brand shrink-0"></i>
-                  <span id="contact-email-display" class="font-sans text-brand font-semibold text-xs sm:text-sm truncate">skybluesprout1020@gmail.com</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5 text-xs text-surface opacity-70 shrink-0 ml-2">
-                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-                  <span id="copy-btn-label"></span>
-                </span>
-              </button>
-
-              <button id="btn-copy-discord-contact" type="button"
-                class="flex w-full items-center justify-between rounded-xl bg-ink/60 border border-surface/15 px-4 py-3 text-sm font-medium text-surface hover:border-brand transition-all">
-                <span class="inline-flex items-center gap-2 text-surface">
-                  <svg class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                  <span class="text-xs sm:text-sm font-semibold">Discord</span>
-                  <span class="font-sans text-brand font-semibold text-xs sm:text-sm">sesak_pv</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5 text-xs text-surface opacity-70 shrink-0 ml-2">
-                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-                  <span>복사</span>
-                </span>
-              </button>
-
-              <div class="grid grid-cols-3 gap-2 pt-1 text-xs font-medium">
-                <a href="https://x.com/sesak_pv" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/60 border border-surface/15 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
-                  <svg class="h-3.5 w-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span>X</span>
-                </a>
-                <a href="https://www.youtube.com/@sesak_pv" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/60 border border-surface/15 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
-                  <svg class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                  <span>YouTube</span>
-                </a>
-                <a href="https://artmug.kr/index.php?channel=view&uid=33982" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/60 border border-surface/15 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
-                  <i data-lucide="palette" class="h-3.5 w-3.5 shrink-0"></i>
-                  <span id="contact-artmug-label">아트머그</span>
-                </a>
-              </div>
-            </div>
+            <button id="btn-copy-discord-contact" type="button"
+              class="flex w-full items-center justify-between rounded-lg bg-ink/55 border border-surface/12 px-4 py-3 text-sm font-medium text-surface hover:border-brand transition-all">
+              <span class="inline-flex items-center gap-2 text-surface">
+                <svg class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                <span class="text-xs sm:text-sm font-semibold">Discord</span>
+                <span class="font-sans text-brand font-semibold text-xs sm:text-sm">sesak_pv</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs text-surface opacity-70 shrink-0 ml-2">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                <span>복사</span>
+              </span>
+            </button>
           </div>
 
-          <form id="contact-form" class="lg:col-span-7 rounded-xl bg-white/80 border border-surface/15 p-6 sm:p-8 space-y-4">
-            <div id="contact-form-subheading" class="text-[11px] font-sans uppercase tracking-widest text-brand font-bold">PROJECT INQUIRY</div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label id="lbl-nick" for="c-nickname" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-                <input id="c-nickname" type="text" required
-                  class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
-              </div>
-              <div>
-                <label id="lbl-contact-info" for="c-contact" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-                <input id="c-contact" type="text" required
-                  class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label id="lbl-category" for="c-category" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-                <select id="c-category" required
-                  class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none">
-                </select>
-              </div>
-              <div>
-                <label id="lbl-budget" for="c-budget" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-                <input id="c-budget" type="text"
-                  class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <div id="lbl-schedule" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></div>
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label id="lbl-start-date" for="c-start-date" class="block text-[11px] font-medium text-surface/65 mb-1"></label>
-                  <input id="c-start-date" type="date"
-                    class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none" />
-                </div>
-                <div>
-                  <label id="lbl-deadline" for="c-deadline" class="block text-[11px] font-medium text-surface/65 mb-1"></label>
-                  <input id="c-deadline" type="date" required
-                    class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2 text-sm text-surface focus:border-brand focus:bg-white focus:outline-none" />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label id="lbl-youtube" for="c-youtube" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="c-youtube" type="url"
-                  class="flex-1 rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none" />
-                <input id="c-ref-file" type="file" accept="image/*" class="hidden" />
-                <button id="btn-attach-contact-img" type="button"
-                  class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink/60 border border-surface/15 px-3.5 py-2.5 text-xs font-semibold text-surface hover:border-brand hover:text-brand transition-colors shrink-0">
-                  <i data-lucide="image" class="h-3.5 w-3.5"></i>
-                  <span id="lbl-attach-img">이미지 첨부</span>
-                </button>
-              </div>
-              <p id="c-ref-file-name" class="mt-1 text-[11px] text-brand hidden"></p>
-            </div>
-
-            <div>
-              <label id="lbl-content" for="c-content" class="block text-xs font-semibold text-surface opacity-85 mb-1.5"></label>
-              <textarea id="c-content" rows="4" required
-                class="w-full rounded-lg bg-ink/60 border border-surface/15 px-4 py-2.5 text-sm text-surface placeholder:text-surface/40 focus:border-brand focus:bg-white focus:outline-none"></textarea>
-            </div>
-            <button type="submit"
-              class="inline-flex items-center gap-2 rounded-lg bg-surface px-6 py-3 text-sm font-semibold text-ink hover:bg-brand transition-colors">
-              <span id="btn-submit-label"></span>
-              <i data-lucide="arrow-right" class="h-4 w-4"></i>
-            </button>
-          </form>
+          <div class="grid grid-cols-3 gap-2.5 pt-1 text-xs font-medium">
+            <a href="https://x.com/sesak_pv" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/55 border border-surface/12 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
+              <svg class="h-3.5 w-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X</span>
+            </a>
+            <a href="https://www.youtube.com/@sesak_pv" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/55 border border-surface/12 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
+              <svg class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="https://artmug.kr/index.php?channel=view&uid=33982" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-1.5 rounded-lg bg-ink/55 border border-surface/12 py-2.5 text-surface hover:border-brand hover:text-brand transition-all">
+              <i data-lucide="palette" class="h-3.5 w-3.5 shrink-0"></i>
+              <span id="contact-artmug-label">아트머그</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>
-  </main>
+    </div>
+  </main>  </main>
 
   <!-- Minimal Footer -->
   <footer class="border-t border-surface/10 py-6 text-center text-[11px] font-sans text-surface opacity-55 shrink-0">
@@ -501,6 +488,34 @@
         </div>
         <button id="btn-close-editor" type="button" class="rounded-lg p-1.5 text-ink opacity-75 hover:bg-brand/30 hover:opacity-100">
           <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2.5 rounded-lg bg-navy/60 border border-brand/35 p-3.5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-accent">홈 화면 쇼릴 영상 (다중 루프)</h4>
+          <span class="text-[10px] text-ink/60">비우면 기본 배경</span>
+        </div>
+        <div id="ed-sr-list" class="space-y-1.5"></div>
+        <select id="ed-sr-type"
+          class="w-full rounded-lg bg-navy border border-brand/50 px-3 py-2 text-xs text-ink focus:border-accent focus:outline-none">
+          <option value="youtube">YouTube 링크 추가</option>
+          <option value="local">로컬 MP4 파일 추가</option>
+        </select>
+        <div id="ed-sr-src-wrap" class="space-y-2">
+          <div class="flex gap-1.5">
+            <input id="ed-sr-src" type="text" placeholder="https://www.youtube.com/watch?v=..."
+              class="flex-1 rounded-lg bg-navy border border-brand/50 px-3 py-2 text-xs text-ink focus:border-accent focus:outline-none" />
+            <input id="ed-sr-file" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" />
+            <button id="btn-attach-showreel" type="button"
+              class="hidden rounded-lg bg-brand/60 border border-accent/40 px-2.5 py-2 text-[11px] font-medium text-ink hover:bg-accent hover:text-navy transition-colors shrink-0">
+              파일 첨부
+            </button>
+          </div>
+        </div>
+        <button id="btn-save-showreel" type="button"
+          class="w-full rounded-lg bg-brand/70 border border-accent/40 py-2 text-xs font-semibold text-ink hover:bg-accent hover:text-navy transition-colors">
+          + 쇼릴 목록에 추가 및 적용
         </button>
       </div>
 
@@ -727,7 +742,7 @@
         ],
         statusHeading: '작업 슬롯 현황 및 공지',
         statusCta: '의뢰 신청하기',
-        slotsSubheading: 'Monthly Slots (클릭 시 상태 변경)',
+        slotsSubheading: 'Monthly Slots',
         noticesSubheading: 'Notices',
         slotStates: { open: '모집 중', limited: '일부 가능', closed: '마감' },
         contactHeading: '의뢰 및 협업 문의',
@@ -789,7 +804,7 @@
         ],
         statusHeading: 'Work Slots & Notices',
         statusCta: 'Request Commission',
-        slotsSubheading: 'Monthly Slots (Click to toggle)',
+        slotsSubheading: 'Monthly Slots',
         noticesSubheading: 'Notices',
         slotStates: { open: 'Open', limited: 'Limited', closed: 'Closed' },
         contactHeading: 'Commission & Inquiry',
@@ -851,7 +866,7 @@
         ],
         statusHeading: '作業スロット状況・お知らせ',
         statusCta: '制作を依頼する',
-        slotsSubheading: 'Monthly Slots (クリックで変更)',
+        slotsSubheading: 'Monthly Slots',
         noticesSubheading: 'Notices',
         slotStates: { open: '受付中', limited: '残りわずか', closed: '受付終了' },
         contactHeading: '制作のご依頼・お問い合わせ',
@@ -924,6 +939,7 @@
       customTagLabels: {},
       toolOptions: ['After Effects', 'Premiere Pro', 'Photoshop', 'Illustrator', 'Clip Studio'],
       pendingWipMedia: [],
+      showreel: { items: [] },
       tagOrder: ["pd", "motion", "compositing", "2d_animating", "design", "editing"],
       categoryOrders: {"__ALL__": ["proj-1795700481721", "proj-1795700396933", "proj-1795700361090", "proj-1795701415314", "proj-1795700329388", "proj-1795700309931", "proj-1795700344680", "proj-1795700197445", "proj-1795700166936", "proj-1795700150607", "proj-1795700136859", "proj-1795700081704", "proj-1795700065001", "proj-1795700027043", "proj-1795697673168", "proj-1795697643138", "proj-1795697618177", "proj-1795697593765", "proj-1795697391855", "proj-1795697358787", "proj-1795697192929", "proj-1795696907334", "proj-1795696859160", "proj-1795696831732", "proj-1795695859135", "proj-1795695891498", "proj-1795695930521", "proj-1795695966461", "proj-1795695986809", "proj-1795696779854", "proj-1795696760646", "proj-1795696742204", "proj-1795696729814", "proj-1795696804732", "proj-1795696714746", "proj-1795696692598", "proj-1795696221608", "proj-1795694699012", "proj-1795695819010", "proj-1795694662675", "proj-1795694636926", "proj-1795694598564", "proj-1795694566801", "proj-1795695759346", "proj-1795695731933", "proj-1795695714563"]},
       reorderMode: false,
@@ -1935,12 +1951,15 @@
     // 2. Two-Mode Navigation: Separate Home vs Connected Portfolio
     // =========================================================
     function navigate(target) {
-      const valid = ['home', 'work', 'about', 'notice', 'contact'];
+      const valid = ['home', 'work', 'about', 'notice', 'contact', 'notice_contact'];
       if (!valid.includes(target)) target = 'home';
       state.view = target;
 
       const homeEl = document.getElementById('view-home');
       const portEl = document.getElementById('view-portfolio');
+      const workSec = document.getElementById('sec-work');
+      const aboutSec = document.getElementById('sec-about');
+      const ncPage = document.getElementById('page-notice-contact');
 
       if (target === 'home') {
         homeEl.classList.remove('hidden');
@@ -1953,23 +1972,26 @@
         homeEl.classList.remove('flex');
         portEl.classList.remove('hidden');
 
-        const sec = document.getElementById('sec-' + target);
-        if (sec) {
-          setTimeout(() => {
-            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 20);
-        }
+        const isWork = target === 'work';
+        const isAbout = target === 'about';
+        const isNC = target === 'notice' || target === 'contact' || target === 'notice_contact';
+
+        workSec.classList.toggle('hidden', !isWork);
+        aboutSec.classList.toggle('hidden', !isAbout);
+        ncPage.classList.toggle('hidden', !isNC);
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
+      const activeNavKey = (target === 'notice' || target === 'notice_contact') ? 'contact' : target;
       document.querySelectorAll('.nav-link').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-nav') === target;
-        btn.classList.toggle('text-brand', isCurrent);
+        const isCurrent = btn.getAttribute('data-nav') === activeNavKey;
+        btn.classList.toggle('text-surface', isCurrent);
         btn.classList.toggle('font-bold', isCurrent);
-        btn.classList.toggle('text-surface', !isCurrent);
-        btn.classList.toggle('opacity-65', !isCurrent);
+        btn.classList.toggle('border-surface', isCurrent);
+        btn.classList.toggle('border-transparent', !isCurrent);
+        btn.classList.toggle('opacity-55', !isCurrent);
       });
-
-      document.getElementById('mobile-nav').classList.add('hidden');
     }
 
     document.querySelectorAll('[data-nav]').forEach(el => {
@@ -2035,8 +2057,6 @@
         </div>
       `).join('');
 
-      document.getElementById('status-heading').textContent = t.statusHeading;
-      document.getElementById('status-cta-label').textContent = t.statusCta;
       document.getElementById('slots-subheading').textContent = t.slotsSubheading;
       document.getElementById('notices-subheading').textContent = t.noticesSubheading;
       renderStatusPage();
@@ -2067,6 +2087,14 @@
       document.getElementById('lbl-content').textContent = t.lblContent;
       document.getElementById('c-content').placeholder = t.phContent;
       document.getElementById('btn-submit-label').textContent = t.submitBtn;
+      const sortRec = document.querySelector('.all-sort-btn[data-all-sort="recommended"]');
+      const sortLat = document.querySelector('.all-sort-btn[data-all-sort="latest"]');
+      if (sortRec) sortRec.textContent = state.lang === 'ko' ? '추천순' : state.lang === 'ja' ? 'おすすめ順' : 'Curated';
+      if (sortLat) sortLat.textContent = state.lang === 'ko' ? '최신순' : state.lang === 'ja' ? '新着順' : 'Latest';
+      const reorderLbl = document.getElementById('label-reorder-mode');
+      if (reorderLbl && !state.reorderMode) reorderLbl.textContent = state.lang === 'ko' ? '순서 편집' : state.lang === 'ja' ? '並び替え' : 'Reorder';
+      const attachImgLbl = document.getElementById('lbl-attach-img');
+      if (attachImgLbl) attachImgLbl.textContent = state.lang === 'ko' ? '이미지 첨부' : state.lang === 'ja' ? '画像添付' : 'Attach Image';
 
       lucide.createIcons();
     }
@@ -2188,7 +2216,135 @@
         lucide.createIcons();
       }
     }
-    document.getElementById('btn-sound-toggle').addEventListener('click', toggleSound);
+    function getShowreelItems() {
+      const sr = state.showreel || {};
+      if (Array.isArray(sr.items)) return sr.items;
+      if (sr.type && sr.type !== 'none' && sr.src) return [{ type: sr.type, src: sr.src }];
+      return [];
+    }
+
+    let currentShowreelIdx = 0;
+    function renderHomeShowreel() {
+      const mediaWrap = document.getElementById('home-showreel-media');
+      const canvasEl = document.getElementById('showreel-canvas');
+      if (!mediaWrap || !canvasEl) return;
+      const items = getShowreelItems();
+      if (items.length === 0) {
+        mediaWrap.innerHTML = '';
+        mediaWrap.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        return;
+      }
+
+      const muteVal = state.soundOn ? 0 : 1;
+      const allYt = items.every(it => it.type === 'youtube' && extractYoutubeId(it.src));
+      if (allYt) {
+        const ytIds = items.map(it => extractYoutubeId(it.src));
+        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytIds[0]}?autoplay=1&mute=${muteVal}&loop=1&playlist=${ytIds.join(',')}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+        mediaWrap.classList.remove('hidden');
+        canvasEl.classList.add('hidden');
+        return;
+      }
+
+      if (currentShowreelIdx >= items.length) currentShowreelIdx = 0;
+      const cur = items[currentShowreelIdx];
+      if (cur.type === 'local' && cur.src) {
+        const singleLoop = items.length === 1 ? 'loop' : '';
+        mediaWrap.innerHTML = `<video id="home-showreel-video" src="${cur.src}" autoplay ${state.soundOn ? '' : 'muted'} ${singleLoop} playsinline class="h-full w-full object-cover"></video>`;
+        mediaWrap.classList.remove('hidden');
+        canvasEl.classList.add('hidden');
+        const vidEl = document.getElementById('home-showreel-video');
+        if (vidEl && items.length > 1) {
+          vidEl.addEventListener('ended', () => {
+            currentShowreelIdx = (currentShowreelIdx + 1) % items.length;
+            renderHomeShowreel();
+          });
+        }
+      } else if (cur.type === 'youtube' && extractYoutubeId(cur.src)) {
+        const ytId = extractYoutubeId(cur.src);
+        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=${muteVal}&loop=1&playlist=${ytId}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+        mediaWrap.classList.remove('hidden');
+        canvasEl.classList.add('hidden');
+      }
+    }
+
+    const srTypeSel = document.getElementById('ed-sr-type');
+    const srSrcWrap = document.getElementById('ed-sr-src-wrap');
+    const srSrcInp = document.getElementById('ed-sr-src');
+    const srFileBtn = document.getElementById('btn-attach-showreel');
+    const srFileInp = document.getElementById('ed-sr-file');
+    function renderShowreelEditorList() {
+      const listEl = document.getElementById('ed-sr-list');
+      if (!listEl) return;
+      const items = getShowreelItems();
+      if (items.length === 0) {
+        listEl.innerHTML = '<p class="text-[11px] text-ink/50">등록된 쇼릴 없음 (기본 배경 그래픽 사용 중)</p>';
+        return;
+      }
+      listEl.innerHTML = items.map((it, idx) => `
+        <div class="flex items-center justify-between gap-2 rounded bg-navy border border-brand/40 px-2.5 py-1.5 text-[11px] text-ink">
+          <span class="truncate">${idx + 1}. [${it.type === 'youtube' ? 'YT' : 'MP4'}] ${it.label || it.src}</span>
+          <button type="button" data-del-sr="${idx}" class="text-ink/60 hover:text-red-400 shrink-0">&times;</button>
+        </div>
+      `).join('');
+      listEl.querySelectorAll('[data-del-sr]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-del-sr'));
+          const next = getShowreelItems().filter((_, idx) => idx !== i);
+          state.showreel = { items: next };
+          currentShowreelIdx = 0;
+          saveState();
+          renderShowreelEditorList();
+          renderHomeShowreel();
+        });
+      });
+    }
+
+    function syncShowreelEditorUI() {
+      if (!srTypeSel) return;
+      const v = srTypeSel.value;
+      if (srFileBtn) srFileBtn.classList.toggle('hidden', v !== 'local');
+      if (srSrcInp) srSrcInp.placeholder = v === 'youtube' ? 'https://www.youtube.com/watch?v=...' : '파일을 첨부하거나 MP4 URL 입력';
+    }
+    if (srTypeSel) srTypeSel.addEventListener('change', syncShowreelEditorUI);
+    if (srFileBtn && srFileInp) {
+      srFileBtn.addEventListener('click', () => srFileInp.click());
+      srFileInp.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        srSrcInp.value = URL.createObjectURL(f);
+        srSrcInp.dataset.fileName = f.name;
+        e.target.value = '';
+      });
+    }
+    const saveSrBtn = document.getElementById('btn-save-showreel');
+    if (saveSrBtn) {
+      saveSrBtn.addEventListener('click', () => {
+        const src = srSrcInp ? srSrcInp.value.trim() : '';
+        if (!src) {
+          showToast('유튜브 링크 또는 영상 파일을 입력해 주세요.');
+          return;
+        }
+        const type = srTypeSel ? srTypeSel.value : 'youtube';
+        const items = [...getShowreelItems(), { type, src, label: (srSrcInp && srSrcInp.dataset.fileName) || src }];
+        state.showreel = { items };
+        if (srSrcInp) { srSrcInp.value = ''; delete srSrcInp.dataset.fileName; }
+        saveState();
+        renderShowreelEditorList();
+        renderHomeShowreel();
+        showToast(`쇼릴 영상 ${items.length}개가 루프 목록에 적용되었습니다.`);
+      });
+    }
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      toggleSound();
+      const localVid = document.getElementById('home-showreel-video');
+      if (localVid) {
+        localVid.muted = !state.soundOn;
+      } else if (getShowreelItems().some(it => it.type === 'youtube')) {
+        renderHomeShowreel();
+      }
+    });
 
     function toggleFullscreen() {
       const box = document.getElementById('hero-showreel-box');
@@ -2530,15 +2686,15 @@
         return;
       }
 
-      const shouldLimit = !state.workExpanded && !state.reorderMode && list.length > 6;
-      const visibleList = shouldLimit ? list.slice(0, 6) : list;
+      const shouldLimit = !state.workExpanded && !state.reorderMode && list.length > 30;
+      const visibleList = shouldLimit ? list.slice(0, 30) : list;
 
       if (expandWrap) {
-        if (!state.reorderMode && list.length > 6) {
-          const remaining = list.length - 6;
+        if (!state.reorderMode && list.length > 30) {
+          const remaining = list.length - 30;
           const lang = state.lang || 'ko';
           const btnText = state.workExpanded
-            ? (lang === 'ko' ? '접기 (6개만 보기)' : lang === 'ja' ? '折りたたむ' : 'Show Less')
+            ? (lang === 'ko' ? '접기 (30개만 보기)' : lang === 'ja' ? '折りたたむ' : 'Show Less')
             : (lang === 'ko' ? `더보기 (+${remaining}개)` : lang === 'ja' ? `もっと見る（+${remaining}件）` : `Show More (+${remaining})`);
           expandWrap.innerHTML = `
             <button id="btn-toggle-work-expand" type="button"
@@ -2562,19 +2718,18 @@
         const isFeat = !!proj.featured;
         return `
           <article data-id="${proj.id}" ${canReorderWorks ? 'draggable="true"' : ''}
-            class="group ${canReorderWorks ? 'cursor-grab active:cursor-grabbing border-dashed' : 'cursor-pointer'} rounded-xl bg-white/85 border ${isFeat ? 'border-brand ring-1 ring-brand/30' : 'border-surface/15'} overflow-hidden hover:border-brand hover:shadow-lg transition-all duration-300 flex flex-col">
-            <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-navy via-surface to-brand flex items-center justify-center">
+            class="group ${canReorderWorks ? 'cursor-grab active:cursor-grabbing border-dashed' : 'cursor-pointer'} rounded-lg bg-white/90 border ${isFeat ? 'border-brand' : 'border-surface/12'} overflow-hidden hover:border-brand/70 transition-colors duration-200 flex flex-col">
+            <div class="relative aspect-video w-full overflow-hidden bg-navy flex items-center justify-center">
               ${proj.videoType === 'youtube' && extractYoutubeId(proj.videoSource)
-                ? `<img src="https://i.ytimg.com/vi/${extractYoutubeId(proj.videoSource)}/hqdefault.jpg" alt="${proj.title}" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />`
+                ? `<img src="https://i.ytimg.com/vi/${extractYoutubeId(proj.videoSource)}/hqdefault.jpg" alt="${proj.title}" class="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-85" />`
                 : ''}
-              <div class="relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/85 border border-accent/60 text-accent group-hover:scale-110 transition-transform">
+              <div class="relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/80 border border-white/25 text-white ${canReorderWorks ? 'opacity-95' : 'opacity-0 group-hover:opacity-100'} transition-opacity duration-200">
                 <i data-lucide="${canReorderWorks ? 'grip-horizontal' : 'play'}" class="h-3.5 w-3.5 ${canReorderWorks ? '' : 'fill-current'}"></i>
               </div>
-              <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1">
-                <span class="rounded bg-navy/85 border border-brand/45 px-1.5 py-0.5 text-[9px] font-sans text-ink">${sourceLabel}</span>
-                ${isFeat ? `<span class="rounded bg-brand px-1.5 py-0.5 text-[9px] font-bold text-ink">대표작</span>` : ''}
-                ${hasWip ? `<span class="rounded bg-accent px-1.5 py-0.5 text-[9px] font-bold text-navy">WIP</span>` : ''}
-              </div>
+              ${(isFeat || hasWip) ? `<div class="absolute top-2 left-2 z-10 flex items-center gap-1">
+                ${isFeat ? `<span class="rounded bg-surface/90 px-1.5 py-0.5 text-[9px] font-semibold text-ink tracking-wide">대표작</span>` : ''}
+                ${hasWip ? `<span class="rounded bg-accent/95 px-1.5 py-0.5 text-[9px] font-bold text-navy tracking-wide">WIP</span>` : ''}
+              </div>` : ''}
               ${IS_ADMIN_MODE ? `<button type="button" data-bookmark="${proj.id}" title="${isFeat ? '대표작 해제' : '대표작으로 상단 고정'}"
                 class="absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-md ${isFeat ? 'bg-accent text-navy' : 'bg-navy/75 text-ink opacity-80 hover:opacity-100'} border border-accent/50 transition-all">
                 <i data-lucide="bookmark" class="h-3.5 w-3.5 ${isFeat ? 'fill-current' : ''}"></i>
@@ -2777,6 +2932,10 @@
 
     function closeProjectModal() {
       const modal = document.getElementById('project-modal');
+      const wrap = document.getElementById('modal-player-wrap');
+      const procGrid = document.getElementById('modal-process-grid');
+      if (wrap) wrap.innerHTML = '';
+      if (procGrid) procGrid.innerHTML = '';
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -2826,24 +2985,26 @@
         closed: 'bg-surface/10 text-surface opacity-60 border-surface/15'
       };
 
-      slotsGrid.innerHTML = state.slots.map(slot => `
+      slotsGrid.innerHTML = state.slots.map(slot => {
+        const st = slot.status === 'closed' ? 'closed' : 'open';
+        return `
         <button type="button" data-slot-id="${slot.id}"
-          class="text-left rounded-xl bg-ink/60 border border-surface/15 p-5 hover:border-brand transition-all">
-          <div class="flex items-center justify-between">
-            <span class="font-sans text-base font-bold text-surface">${slot.month}</span>
-            <span class="rounded px-2.5 py-0.5 text-xs font-semibold border ${badgeClass[slot.status]}">
-              ${t.slotStates[slot.status]}
+          class="text-left rounded-md bg-ink/55 border border-surface/12 px-3.5 py-2.5 hover:border-brand transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-sans text-sm font-bold text-surface">${slot.month}</span>
+            <span class="rounded px-2 py-0.5 text-[11px] font-semibold border ${badgeClass[st]}">
+              ${t.slotStates[st]}
             </span>
           </div>
         </button>
-      `).join('');
+      `; }).join('');
 
       if (IS_ADMIN_MODE) slotsGrid.querySelectorAll('[data-slot-id]').forEach(btn => {
         btn.addEventListener('click', () => {
           const s = state.slots.find(x => x.id === btn.getAttribute('data-slot-id'));
           if (!s) return;
-          const order = ['open', 'limited', 'closed'];
-          s.status = order[(order.indexOf(s.status) + 1) % order.length];
+          const order = ['open', 'closed'];
+          s.status = s.status === 'closed' ? 'open' : 'closed';
           renderStatusPage();
           saveState();
         });
@@ -3563,7 +3724,8 @@
           notices: state.notices,
           mainCategories: MAIN_CATEGORIES,
           customTagLabels: state.customTagLabels,
-          toolOptions: state.toolOptions
+          toolOptions: state.toolOptions,
+          showreel: state.showreel
         }));
       } catch (e) {}
     }
@@ -3578,6 +3740,7 @@
       if (Array.isArray(parsed.mainCategories) && parsed.mainCategories.length > 0) MAIN_CATEGORIES = parsed.mainCategories;
       if (parsed.customTagLabels && typeof parsed.customTagLabels === 'object') state.customTagLabels = parsed.customTagLabels;
       if (Array.isArray(parsed.toolOptions)) state.toolOptions = parsed.toolOptions;
+      if (parsed.showreel && typeof parsed.showreel === 'object') state.showreel = parsed.showreel;
     }
 
     function loadState() {
@@ -3713,7 +3876,8 @@
         notices: state.notices,
         mainCategories: MAIN_CATEGORIES,
         customTagLabels: state.customTagLabels,
-        toolOptions: state.toolOptions
+        toolOptions: state.toolOptions,
+        showreel: state.showreel
       };
     }
 
@@ -3819,6 +3983,9 @@
       state.ytApiKey = e.target.value.trim();
       try { localStorage.setItem('sesak_yt_apikey', state.ytApiKey); } catch (err) {}
     });
+    renderShowreelEditorList();
+    syncShowreelEditorUI();
+    renderHomeShowreel();
     setLanguage('ko');
     navigate('home');
   </script>
