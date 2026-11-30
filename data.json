@@ -1139,5 +1139,8 @@
     "Photoshop",
     "Illustrator",
     "Clip Studio"
-  ]
+  ],
+  "showreel": {
+    "items": []
+  }
 }
