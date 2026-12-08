@@ -37,7 +37,8 @@
         "compositing",
         "2d_animating",
         "design",
-        "editing"
+        "editing",
+        "tag_1796747541953"
       ],
       "videoType": "youtube",
       "videoSource": "https://youtu.be/aAE7sZOVzC8?si=x3dhEaoGN-dQXUXG",
@@ -57,9 +58,9 @@
         "After Effects"
       ],
       "tags": [
-        "pd",
         "motion",
-        "compositing"
+        "compositing",
+        "tag_1796747541953"
       ],
       "videoType": "youtube",
       "videoSource": "https://www.youtube.com/watch?v=fJ9nhgS-Kh4",
@@ -80,9 +81,9 @@
         "After Effects"
       ],
       "tags": [
-        "pd",
         "motion",
-        "compositing"
+        "compositing",
+        "tag_1796747541953"
       ],
       "videoType": "youtube",
       "videoSource": "https://www.youtube.com/watch?v=7XCHLye9rt8",
@@ -534,7 +535,8 @@
       ],
       "tags": [
         "motion",
-        "design"
+        "design",
+        "editing"
       ],
       "videoType": "youtube",
       "videoSource": "https://youtu.be/UxSllXXWRXs?si=UEVyT9ayAg1z2qkD",
@@ -668,7 +670,11 @@
         "After Effects"
       ],
       "tags": [
-        "pd"
+        "pd",
+        "motion",
+        "design",
+        "editing",
+        "tag_1796747541953"
       ],
       "videoType": "youtube",
       "videoSource": "https://youtu.be/fy479JhBEtY?si=BtJk_8ts4S6mPyax",
@@ -677,7 +683,8 @@
       "publishedAt": "2025-09-30",
       "mainCategories": [
         "pv"
-      ]
+      ],
+      "featured": false
     },
     {
       "id": "proj-1795696907334",
@@ -907,7 +914,12 @@
       "tools": [
         "After Effects"
       ],
-      "tags": [],
+      "tags": [
+        "pd",
+        "motion",
+        "compositing",
+        "editing"
+      ],
       "videoType": "youtube",
       "videoSource": "https://youtu.be/5TeiZvFKWeA?si=Yy9ty5CKsTvpmEI5",
       "desc": "",
@@ -915,7 +927,8 @@
       "publishedAt": "2025-07-18",
       "mainCategories": [
         "pv"
-      ]
+      ],
+      "featured": false
     },
     {
       "id": "proj-pl-MbyuDYuJ-N4",
@@ -3223,7 +3236,7 @@
         "other"
       ],
       "featured": false,
-      "publishedAt": ""
+      "publishedAt": "2024-03-10"
     }
   ],
   "tagOrder": [
@@ -3232,41 +3245,42 @@
     "compositing",
     "2d_animating",
     "design",
-    "editing"
+    "editing",
+    "tag_1796747541953"
   ],
   "categoryOrders": {
     "__ALL__": [
       "proj-pl-1Bdoh0bPdlc",
       "proj-1795700481721",
-      "proj-pl-fJ9nhgS-Kh4",
-      "proj-pl-7XCHLye9rt8",
+      "proj-1795700081704",
       "proj-1795700396933",
-      "proj-1795700361090",
       "proj-1795701415314",
+      "proj-1795700361090",
       "proj-1795700329388",
       "proj-1795700309931",
       "proj-1795700344680",
+      "proj-1795700065001",
       "proj-1795700197445",
-      "proj-1795700166936",
       "proj-1795700150607",
       "proj-1795700136859",
-      "proj-1795700081704",
-      "proj-pl-baA2yFrrppc",
-      "proj-1795700065001",
       "proj-1795700027043",
-      "proj-pl--CMOljU0vSo",
+      "proj-pl-baA2yFrrppc",
+      "proj-pl-fJ9nhgS-Kh4",
+      "proj-pl-7XCHLye9rt8",
       "proj-1795697673168",
+      "proj-1795697593765",
+      "proj-pl--CMOljU0vSo",
       "proj-pl-CD2V5c-RCek",
       "proj-1795697643138",
       "proj-1795697618177",
-      "proj-1795697593765",
       "proj-1795697391855",
+      "proj-1795700166936",
       "proj-pl-oNyms5ug_Pw",
-      "proj-pl-Xt3jqg-j3Hw",
-      "proj-pl-QyTVmbHuBvo",
       "proj-1795697358787",
       "proj-1795697192929",
+      "proj-1795695986809",
       "proj-1795696907334",
+      "proj-pl-Xt3jqg-j3Hw",
       "proj-pl-n4vLl-DdiAQ",
       "proj-pl-SpZ12P159bc",
       "proj-pl-NnuAYYFwfSE",
@@ -3275,11 +3289,11 @@
       "proj-pl-Y4ewBpRdBec",
       "proj-1795696831732",
       "proj-1795695859135",
+      "proj-pl-QyTVmbHuBvo",
       "proj-1795695891498",
       "proj-1795695930521",
       "proj-pl-MbyuDYuJ-N4",
       "proj-1795695966461",
-      "proj-1795695986809",
       "proj-1795696779854",
       "proj-1795696760646",
       "proj-pl-LtaAUASlG9k",
@@ -3385,7 +3399,7 @@
     {
       "id": "s2",
       "month": "2026.12",
-      "status": "limited",
+      "status": "closed",
       "note": {
         "ko": "짧은 PV / 화면전환 1슬롯 가능",
         "en": "1 slot open for short PV / transition",
@@ -3395,7 +3409,7 @@
     {
       "id": "s3",
       "month": "2027.01",
-      "status": "open",
+      "status": "closed",
       "note": {
         "ko": "MV · PV · 2D 애니메이팅 2슬롯 모집 중",
         "en": "2 slots open for MV, PV & 2D animation",
@@ -3483,7 +3497,9 @@
       "ja": "その他"
     }
   ],
-  "customTagLabels": {},
+  "customTagLabels": {
+    "tag_1796747541953": "Sound design"
+  },
   "toolOptions": [
     "After Effects",
     "Premiere Pro",
