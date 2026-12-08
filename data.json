@@ -3383,16 +3383,6 @@
   },
   "slots": [
     {
-      "id": "s1",
-      "month": "2026.11",
-      "status": "closed",
-      "note": {
-        "ko": "진행 중인 프로젝트 마감",
-        "en": "Booked for ongoing projects",
-        "ja": "進行中案件のため締切"
-      }
-    },
-    {
       "id": "s2",
       "month": "2026.12",
       "status": "limited",
@@ -3410,6 +3400,16 @@
         "ko": "MV · PV · 2D 애니메이팅 2슬롯 모집 중",
         "en": "2 slots open for MV, PV & 2D animation",
         "ja": "MV・PV・2Dアニメ 2枠募集中"
+      }
+    },
+    {
+      "id": "slot-202702",
+      "month": "2027.02",
+      "status": "open",
+      "note": {
+        "ko": "신규 외주 일정 조율 가능",
+        "en": "Open for new project inquiries",
+        "ja": "新規制作のご相談受付中"
       }
     }
   ],
@@ -3492,27 +3492,6 @@
     "Clip Studio"
   ],
   "showreel": {
-    "items": [
-      {
-        "type": "local",
-        "src": "./media/1796049023267___________.mp4",
-        "label": "애프터페인 업로드용.mp4"
-      },
-      {
-        "type": "local",
-        "src": "./media/1796049359759___.mp4",
-        "label": "레오.mp4"
-      },
-      {
-        "type": "local",
-        "src": "./media/1796049364072_____.mp4",
-        "label": "울트라씨.mp4"
-      },
-      {
-        "type": "local",
-        "src": "./media/1796050122167______.mp4",
-        "label": "스키다카라.mp4"
-      }
-    ]
+    "items": []
   }
 }
