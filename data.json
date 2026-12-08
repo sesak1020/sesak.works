@@ -3492,6 +3492,27 @@
     "Clip Studio"
   ],
   "showreel": {
-    "items": []
+    "items": [
+      {
+        "type": "local",
+        "src": "./media/1796747416042___________.mp4",
+        "label": "애프터페인 업로드용.mp4"
+      },
+      {
+        "type": "local",
+        "src": "./media/1796747421326___.mp4",
+        "label": "레오.mp4"
+      },
+      {
+        "type": "local",
+        "src": "./media/1796747427497______.mp4",
+        "label": "스키다카라.mp4"
+      },
+      {
+        "type": "local",
+        "src": "./media/1796747432416_____.mp4",
+        "label": "울트라씨.mp4"
+      }
+    ]
   }
 }
