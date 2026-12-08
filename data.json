@@ -52,7 +52,7 @@
     },
     {
       "id": "proj-pl-fJ9nhgS-Kh4",
-      "title": "사전예약 UA 4안 캐릭터 강조안 가로형 1920x1080",
+      "title": "야생소녀:Rebirth UA 4안",
       "client": "SESISOFT",
       "tools": [
         "After Effects"
@@ -75,7 +75,7 @@
     },
     {
       "id": "proj-pl-7XCHLye9rt8",
-      "title": "사전예약 UA 2안 카툰 컨셉안 가로형 1920x1080",
+      "title": "야생소녀 : Rebirth 사전예약 UA 2안",
       "client": "SESISOFT",
       "tools": [
         "After Effects"
@@ -422,9 +422,9 @@
         "After Effects"
       ],
       "tags": [
-        "pd",
         "motion",
-        "compositing"
+        "compositing",
+        "editing"
       ],
       "videoType": "youtube",
       "videoSource": "https://www.youtube.com/watch?v=-CMOljU0vSo",
@@ -3276,14 +3276,13 @@
       "proj-1795700150607",
       "proj-1795700136859",
       "proj-1795700027043",
-      "proj-pl-baA2yFrrppc",
       "proj-pl-fJ9nhgS-Kh4",
       "proj-pl-7XCHLye9rt8",
       "proj-1795697673168",
       "proj-1795697593765",
       "proj-pl--CMOljU0vSo",
+      "proj-pl-baA2yFrrppc",
       "proj-pl-CD2V5c-RCek",
-      "proj-1795697643138",
       "proj-1795697618177",
       "proj-1795697391855",
       "proj-1795700166936",
@@ -3292,7 +3291,11 @@
       "proj-1795697192929",
       "proj-1795695986809",
       "proj-1795696907334",
+      "proj-1795695859135",
+      "proj-1795696692598",
+      "proj-1795695930521",
       "proj-pl-Xt3jqg-j3Hw",
+      "proj-1795697643138",
       "proj-pl-n4vLl-DdiAQ",
       "proj-pl-SpZ12P159bc",
       "proj-pl-NnuAYYFwfSE",
@@ -3300,10 +3303,8 @@
       "proj-pl-_EUQknMocwc",
       "proj-pl-Y4ewBpRdBec",
       "proj-1795696831732",
-      "proj-1795695859135",
       "proj-pl-QyTVmbHuBvo",
       "proj-1795695891498",
-      "proj-1795695930521",
       "proj-pl-MbyuDYuJ-N4",
       "proj-1795695966461",
       "proj-1795696779854",
@@ -3324,7 +3325,6 @@
       "proj-pl-oDIgTHxXtp4",
       "proj-pl-pKS3vWlC9G8",
       "proj-pl-xAFQzcBX1NQ",
-      "proj-1795696692598",
       "proj-pl-Pf2jWD3KnRg",
       "proj-pl-6FsYtQxRDp0",
       "proj-pl-2s6j-kHqAlA",
