@@ -1,6 +1,61 @@
 {
   "projects": [
     {
+      "id": "proj-1796749661692",
+      "title": "[트릭컬 리바이브 🎬 테마극장] 심연으로 밝히는 너의 오로라",
+      "client": "EPIDGames",
+      "tools": [
+        "After Effects",
+        "Premiere Pro",
+        "Clip Studio"
+      ],
+      "mainCategories": [
+        "pv",
+        "animation"
+      ],
+      "tags": [
+        "pd",
+        "motion",
+        "compositing",
+        "2d_animating",
+        "editing"
+      ],
+      "videoType": "youtube",
+      "videoSource": "https://youtu.be/EL08P1Xt8Rk?si=kMRWGAbgDdeQgO0W",
+      "featured": false,
+      "publishedAt": "2026-08-25",
+      "createdAt": 1796749661692,
+      "desc": "",
+      "process": []
+    },
+    {
+      "id": "proj-1796749621301",
+      "title": "[트릭컬 리바이브 🎬 테마극장] 졸리 굿 로져! 풍운의 해적!",
+      "client": "EPIDGames",
+      "tools": [
+        "After Effects",
+        "Premiere Pro",
+        "Clip Studio"
+      ],
+      "mainCategories": [
+        "pv",
+        "animation"
+      ],
+      "tags": [
+        "motion",
+        "compositing",
+        "2d_animating",
+        "editing"
+      ],
+      "videoType": "youtube",
+      "videoSource": "https://youtu.be/d1JMAkcfHmE?si=1srKd5hrfaK7T8ia",
+      "featured": false,
+      "publishedAt": "2026-08-11",
+      "createdAt": 1796749621301,
+      "desc": "",
+      "process": []
+    },
+    {
       "id": "proj-pl-1Bdoh0bPdlc",
       "title": "🚪 CRECREW Re:Open #크리크루  |  ♪ #SeeU #시유 #장산범",
       "client": "SeeU",
@@ -2419,29 +2474,6 @@
       ]
     },
     {
-      "id": "proj-pl-Pwj5kmOgsgc",
-      "title": "【푸른새싹】 2023 PV showreels",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=Pwj5kmOgsgc",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2024-01-03",
-      "createdAt": 1795999890000,
-      "mainCategories": [
-        "pv"
-      ]
-    },
-    {
       "id": "proj-pl-6DkpD_J-wcQ",
       "title": "【푸른새싹】 매트리스 (mattress)",
       "client": "푸른새싹 official",
@@ -2557,29 +2589,6 @@
       ]
     },
     {
-      "id": "proj-pl-ghQRPAZIhBQ",
-      "title": "그 여름에 피어나 Intro 부분작업",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=ghQRPAZIhBQ",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2023-08-14",
-      "createdAt": 1795999884000,
-      "mainCategories": [
-        "other"
-      ]
-    },
-    {
       "id": "proj-pl-owD0jgNGy58",
       "title": "[OC/meme]인터넷 야메로 (internet yamero meme)",
       "client": "푸른새싹 official",
@@ -2604,75 +2613,6 @@
       ]
     },
     {
-      "id": "proj-pl-SoXNAXcmG9k",
-      "title": "【푸른새싹】 Sinitai-Chan 대합작 14 Part",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=SoXNAXcmG9k",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2022-01-04",
-      "createdAt": 1795999882000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-B5sssVdXxY0",
-      "title": "【푸른새싹】 마음에 드시는 대로 (お気に召すまま)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=B5sssVdXxY0",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2021-12-25",
-      "createdAt": 1795999881000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-udyxTIZE27M",
-      "title": "【푸른새싹】 바이브 - 가을 타나 봐",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=udyxTIZE27M",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2021-10-31",
-      "createdAt": 1795999880000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
       "id": "proj-pl-lF7aAFxus0E",
       "title": "【푸른새싹】 Love U meme",
       "client": "푸른새싹 official",
@@ -2694,29 +2634,6 @@
       "createdAt": 1795999879000,
       "mainCategories": [
         "animation"
-      ]
-    },
-    {
-      "id": "proj-pl-4hct6FiStq8",
-      "title": "【파블로테크X푸른새싹】 가성비 최강 타블렛 Intangbo S 리뷰 / speedpaint",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=4hct6FiStq8",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2021-08-03",
-      "createdAt": 1795999878000,
-      "mainCategories": [
-        "other"
       ]
     },
     {
@@ -2763,52 +2680,6 @@
       "createdAt": 1795999876000,
       "mainCategories": [
         "pv"
-      ]
-    },
-    {
-      "id": "proj-pl-fIW47euVN7c",
-      "title": "【푸른새싹】 밤을 달리다 (夜に駆ける)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=fIW47euVN7c",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2021-02-14",
-      "createdAt": 1795999875000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-0Uxtw7u6Beg",
-      "title": "【푸른새싹】 나, 아이돌 선언! (私、アイドル宣言)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=0Uxtw7u6Beg",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2021-01-04",
-      "createdAt": 1795999874000,
-      "mainCategories": [
-        "mv"
       ]
     },
     {
@@ -2881,52 +2752,6 @@
       ]
     },
     {
-      "id": "proj-pl-FW6Yt9edL4E",
-      "title": "【푸른새싹】 해바라기의 약속 (ひまわりの約束)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=FW6Yt9edL4E",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-12-04",
-      "createdAt": 1795999870000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-0q23zXVlI5k",
-      "title": "[Complete map] 🥀 너로피어오라 31인 대합작 ❤️",
-      "client": "FLO",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=0q23zXVlI5k",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-09-27",
-      "createdAt": 1795999869000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
       "id": "proj-pl-4ZXU1HvtSpA",
       "title": "도망가지마 (Don't run away) 모트 - 카엘라 Kaella COVER",
       "client": "Kaella카엘라",
@@ -2945,121 +2770,6 @@
       "process": [],
       "publishedAt": "2020-09-24",
       "createdAt": 1795999868000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-TKE_cehJbUk",
-      "title": "【푸른새싹 】 꽃의망령 (花に亡霊 /Ghost In A Flower)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=TKE_cehJbUk",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-09-12",
-      "createdAt": 1795999867000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-q4iqGz70bB0",
-      "title": "【푸른새싹】 10cm - 봄이 좋냐 (What the spring?)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=q4iqGz70bB0",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-05-24",
-      "createdAt": 1795999866000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-gIEOcMMHPPQ",
-      "title": "【푸른새싹×키디】 Lemon-米津玄師(Korean Rap.ver)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=gIEOcMMHPPQ",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-01-19",
-      "createdAt": 1795999865000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-FWOaEmYEudw",
-      "title": "【푸른새싹】 그저 너에게 맑아라(ただ君に晴れ)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=FWOaEmYEudw",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2019-11-30",
-      "createdAt": 1795999864000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-3ZhA2fSfWuU",
-      "title": "[Team.노른자] 머메이드 합작",
-      "client": "노릇노릇노른자팀",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=3ZhA2fSfWuU",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2019-08-28",
-      "createdAt": 1795999863000,
       "mainCategories": [
         "mv"
       ]
@@ -3086,145 +2796,6 @@
       "createdAt": 1795999862000,
       "mainCategories": [
         "animation"
-      ]
-    },
-    {
-      "id": "proj-pl-krSRRs0y0Eo",
-      "title": "【푸른새싹】봄에 가장 가까운 거리(春に一番近い街)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=krSRRs0y0Eo",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2019-05-08",
-      "createdAt": 1795999861000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-a5amn3KapCg",
-      "title": "【푸른새싹】Hello how are you(ハロ/ハワユ)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=a5amn3KapCg",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2019-02-20",
-      "createdAt": 1795999860000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-_T7jlvx8o2Y",
-      "title": "결벽증 | kinemaster-[푸른새싹 workroom]",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=_T7jlvx8o2Y",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2019-02-09",
-      "createdAt": 1795999859000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-M7N5nGECEOo",
-      "title": "그것이 당신의 행복이라 할지라도 (それがあなたの 幸せとしても)-[cover.푸른새싹]",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=M7N5nGECEOo",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2018-12-30",
-      "createdAt": 1795999858000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-6T4CBB5lypI",
-      "title": "SOLO meme",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing",
-        "2d_animating"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=6T4CBB5lypI",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2018-09-10",
-      "createdAt": 1795999857000,
-      "mainCategories": [
-        "animation"
-      ]
-    },
-    {
-      "id": "proj-pl-TDKKLmJs-A4",
-      "title": "米津玄師(요네즈 켄시) LEMON-Cover.푸른새싹",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=TDKKLmJs-A4",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2018-08-29",
-      "createdAt": 1795999856000,
-      "mainCategories": [
-        "mv"
       ]
     },
     {
@@ -3274,12 +2845,14 @@
       "proj-1795700065001",
       "proj-1795700197445",
       "proj-1795700150607",
-      "proj-1795700136859",
+      "proj-1796749661692",
+      "proj-1796749621301",
       "proj-1795700027043",
       "proj-pl-fJ9nhgS-Kh4",
       "proj-pl-7XCHLye9rt8",
       "proj-1795697673168",
       "proj-1795697593765",
+      "proj-1795700136859",
       "proj-pl--CMOljU0vSo",
       "proj-pl-baA2yFrrppc",
       "proj-pl-CD2V5c-RCek",
