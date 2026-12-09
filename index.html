@@ -118,14 +118,10 @@
           <canvas id="showreel-canvas" class="h-full w-full block absolute inset-0"></canvas>
           <div id="home-showreel-media" class="hidden absolute inset-0 h-full w-full overflow-hidden"></div>
 
-          <!-- Utility Controls (Sound + Fullscreen) at bottom-right -->
+          <!-- Fullscreen Control at bottom-right -->
           <div class="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 flex items-center gap-2">
-            <button id="btn-sound-toggle" type="button" title="사운드 켜기/끄기" aria-label="사운드 켜기/끄기"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/65 backdrop-blur-md border border-white/20 text-white hover:bg-navy/90 transition-all">
-              <i id="icon-sound" data-lucide="volume-x" class="h-4 w-4"></i>
-            </button>
             <button id="btn-fullscreen-toggle" type="button" title="전체화면" aria-label="전체화면"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/65 backdrop-blur-md border border-white/20 text-white hover:bg-navy/90 transition-all">
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/75 border border-white/20 text-white hover:bg-navy/95 transition-colors">
               <i id="icon-fullscreen" data-lucide="maximize" class="h-4 w-4"></i>
             </button>
           </div>
@@ -930,7 +926,6 @@
       selectedTags: new Set(),
       matchMode: 'AND',
       allSort: 'recommended',
-      soundOn: false,
       isFullscreen: false,
       activeProjectId: null,
       fetchedPublishedAt: '',
@@ -1970,11 +1965,11 @@
         homeEl.classList.remove('hidden');
         homeEl.classList.add('flex');
         portEl.classList.add('hidden');
-        document.querySelectorAll('.sr-video-layer').forEach((v, idx) => {
-          if (idx === currentShowreelIdx) v.play().catch(() => {});
+        document.querySelectorAll('.sr-video-layer').forEach(v => {
+          if (v.dataset.srActive === '1') v.play().catch(() => {});
         });
         window.scrollTo({ top: 0, behavior: 'instant' });
-        setTimeout(resizeCanvas, 30);
+        setTimeout(() => { resizeCanvas(); ensureCanvasAnim(); }, 30);
       } else {
         document.querySelectorAll('.sr-video-layer').forEach(v => v.pause());
         homeEl.classList.add('hidden');
@@ -2137,9 +2132,21 @@
       phase: i * 0.7
     }));
 
+    let canvasRafId = null;
+    function ensureCanvasAnim() {
+      if (!canvasRafId && state.view === 'home' && document.visibilityState !== 'hidden' && getShowreelItems().length === 0) {
+        canvasRafId = requestAnimationFrame(drawShowreel);
+      }
+    }
+    document.addEventListener('visibilitychange', ensureCanvasAnim);
+
     function drawShowreel(now) {
       const box = document.getElementById('hero-showreel-box');
-      if (state.view === 'home' && document.visibilityState !== 'hidden' && getShowreelItems().length === 0 && box && box.clientWidth > 0) {
+      if (state.view !== 'home' || document.visibilityState === 'hidden' || getShowreelItems().length > 0) {
+        canvasRafId = null;
+        return;
+      }
+      if (box && box.clientWidth > 0) {
         const w = box.clientWidth;
         const h = box.clientHeight;
         const t = (now - animStart) * 0.001;
@@ -2180,51 +2187,9 @@
           ctx.fill();
         });
       }
-      requestAnimationFrame(drawShowreel);
+      canvasRafId = requestAnimationFrame(drawShowreel);
     }
-    requestAnimationFrame(drawShowreel);
 
-    let audioCtx = null;
-    let masterGain = null;
-
-    function toggleSound() {
-      const btnIcon = document.getElementById('icon-sound');
-      if (!state.soundOn) {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-            masterGain.connect(audioCtx.destination);
-            [130.81, 196.00, 246.94, 329.63].forEach((freq, idx) => {
-              const osc = audioCtx.createOscillator();
-              const filter = audioCtx.createBiquadFilter();
-              osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-              osc.frequency.value = freq;
-              filter.type = 'lowpass';
-              filter.frequency.value = 680;
-              osc.connect(filter);
-              filter.connect(masterGain);
-              osc.start();
-            });
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          masterGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.35);
-          state.soundOn = true;
-          btnIcon.setAttribute('data-lucide', 'volume-2');
-          lucide.createIcons();
-          showToast('Sound On');
-        } catch (e) {}
-      } else {
-        if (audioCtx && masterGain) {
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.25);
-        }
-        state.soundOn = false;
-        btnIcon.setAttribute('data-lucide', 'volume-x');
-        lucide.createIcons();
-      }
-    }
     function getShowreelItems() {
       const sr = state.showreel || {};
       if (Array.isArray(sr.items)) return sr.items;
@@ -2233,6 +2198,7 @@
     }
 
     let currentShowreelIdx = 0;
+    let showreelPreloadTimer = null;
     function resolveMediaSrc(rawSrc) {
       let s = rawSrc || '';
       if (s.startsWith('./media/') && location.protocol === 'file:') {
@@ -2247,79 +2213,127 @@
       const mediaWrap = document.getElementById('home-showreel-media');
       const canvasEl = document.getElementById('showreel-canvas');
       if (!mediaWrap || !canvasEl) return;
+      if (showreelPreloadTimer) {
+        clearTimeout(showreelPreloadTimer);
+        showreelPreloadTimer = null;
+      }
       const items = getShowreelItems();
       if (items.length === 0) {
         mediaWrap.innerHTML = '';
         mediaWrap.classList.add('hidden');
         canvasEl.classList.remove('hidden');
+        ensureCanvasAnim();
         return;
       }
 
-      const muteVal = state.soundOn ? 0 : 1;
       const allYt = items.every(it => it.type === 'youtube' && extractYoutubeId(it.src));
       if (allYt) {
         const ytIds = items.map(it => extractYoutubeId(it.src));
-        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytIds[0]}?autoplay=1&mute=${muteVal}&loop=1&playlist=${ytIds.join(',')}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytIds[0]}?autoplay=1&mute=1&loop=1&playlist=${ytIds.join(',')}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
         mediaWrap.classList.remove('hidden');
         canvasEl.classList.add('hidden');
         return;
       }
 
-      // Double-buffered preloaded local MP4 player (zero-gap seamless loop)
+      // Lightweight 2-slot MP4 swapper (only 1 active decoder + 1 staged next slot for smooth mobile playback)
       const localItems = items.filter(it => it.type === 'local' && it.src);
       if (localItems.length > 0) {
         mediaWrap.classList.remove('hidden');
         canvasEl.classList.add('hidden');
-        const singleLoop = localItems.length === 1 ? 'loop' : '';
-        mediaWrap.innerHTML = localItems.map((it, idx) => `
-          <video data-sr-idx="${idx}" src="${resolveMediaSrc(it.src)}" preload="auto" ${singleLoop} muted playsinline
-            class="sr-video-layer absolute inset-0 h-full w-full object-cover will-change-opacity ${idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}"></video>
-        `).join('');
-
-        const vids = Array.from(mediaWrap.querySelectorAll('.sr-video-layer'));
         currentShowreelIdx = 0;
-        if (vids[0]) {
-          vids[0].muted = !state.soundOn;
-          vids[0].play().catch(() => {});
-        }
-        if (vids.length > 1) {
-          let switching = false;
-          function advanceVideo(fromIdx) {
-            if (switching || fromIdx !== currentShowreelIdx) return;
-            switching = true;
-            const nextIdx = (fromIdx + 1) % vids.length;
-            const curV = vids[fromIdx];
-            const nextV = vids[nextIdx];
-            nextV.currentTime = 0;
-            nextV.muted = !state.soundOn;
-            nextV.play().catch(() => {});
-            nextV.classList.remove('opacity-0', 'z-0');
-            nextV.classList.add('opacity-100', 'z-10');
-            curV.classList.remove('opacity-100', 'z-10');
-            curV.classList.add('opacity-0', 'z-0');
-            setTimeout(() => {
-              curV.pause();
-              curV.currentTime = 0;
-              currentShowreelIdx = nextIdx;
-              switching = false;
-            }, 40);
+
+        if (localItems.length === 1) {
+          mediaWrap.innerHTML = `
+            <video data-sr-slot="0" data-sr-active="1" src="${resolveMediaSrc(localItems[0].src)}" preload="auto" loop muted playsinline
+              class="sr-video-layer absolute inset-0 h-full w-full object-cover opacity-100 z-10"></video>
+          `;
+          const v0 = mediaWrap.querySelector('video');
+          if (v0) {
+            v0.muted = true;
+            if (state.view === 'home') v0.play().catch(() => {});
           }
-          vids.forEach((v, idx) => {
-            v.addEventListener('timeupdate', () => {
-              if (v.duration && v.currentTime >= v.duration - 0.06) {
-                advanceVideo(idx);
-              }
-            });
-            v.addEventListener('ended', () => advanceVideo(idx));
-          });
+          return;
         }
+
+        mediaWrap.innerHTML = `
+          <video data-sr-slot="0" data-sr-active="1" src="${resolveMediaSrc(localItems[0].src)}" preload="auto" muted playsinline
+            class="sr-video-layer absolute inset-0 h-full w-full object-cover opacity-100 z-10"></video>
+          <video data-sr-slot="1" data-sr-active="0" preload="none" muted playsinline
+            class="sr-video-layer absolute inset-0 h-full w-full object-cover opacity-0 z-0"></video>
+        `;
+
+        const slots = Array.from(mediaWrap.querySelectorAll('.sr-video-layer'));
+        let activeSlot = 0;
+        let switching = false;
+
+        function stageStandby(nextIdx) {
+          if (showreelPreloadTimer) clearTimeout(showreelPreloadTimer);
+          const standby = slots[1 - activeSlot];
+          if (!standby) return;
+          const nextSrc = resolveMediaSrc(localItems[nextIdx].src);
+          showreelPreloadTimer = setTimeout(() => {
+            if (!document.body.contains(standby)) return;
+            if (standby.getAttribute('src') !== nextSrc) {
+              standby.src = nextSrc;
+            }
+            standby.preload = 'metadata';
+          }, 800);
+        }
+
+        function advanceVideo(slotIdx) {
+          if (switching || slotIdx !== activeSlot) return;
+          switching = true;
+          const nextIdx = (currentShowreelIdx + 1) % localItems.length;
+          const curV = slots[slotIdx];
+          const nextSlot = 1 - slotIdx;
+          const nextV = slots[nextSlot];
+          const nextSrc = resolveMediaSrc(localItems[nextIdx].src);
+
+          if (nextV.getAttribute('src') !== nextSrc) {
+            nextV.src = nextSrc;
+          }
+          nextV.preload = 'auto';
+          nextV.currentTime = 0;
+          nextV.muted = true;
+          nextV.dataset.srActive = '1';
+          curV.dataset.srActive = '0';
+          nextV.play().catch(() => {});
+
+          nextV.classList.remove('opacity-0', 'z-0');
+          nextV.classList.add('opacity-100', 'z-10');
+          curV.classList.remove('opacity-100', 'z-10');
+          curV.classList.add('opacity-0', 'z-0');
+
+          activeSlot = nextSlot;
+          currentShowreelIdx = nextIdx;
+
+          setTimeout(() => {
+            curV.pause();
+            curV.currentTime = 0;
+            switching = false;
+            stageStandby((currentShowreelIdx + 1) % localItems.length);
+          }, 50);
+        }
+
+        slots.forEach((v, sIdx) => {
+          v.addEventListener('timeupdate', () => {
+            if (sIdx === activeSlot && v.duration && v.currentTime >= v.duration - 0.08) {
+              advanceVideo(sIdx);
+            }
+          });
+          v.addEventListener('ended', () => advanceVideo(sIdx));
+        });
+
+        slots[0].muted = true;
+        if (state.view === 'home') slots[0].play().catch(() => {});
+        stageStandby(1);
         return;
       }
 
       const ytFirst = items.find(it => it.type === 'youtube' && extractYoutubeId(it.src));
       if (ytFirst) {
         const ytId = extractYoutubeId(ytFirst.src);
-        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=${muteVal}&loop=1&playlist=${ytId}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
+        mediaWrap.innerHTML = `<iframe class="pointer-events-none h-full w-full scale-110" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
         mediaWrap.classList.remove('hidden');
         canvasEl.classList.add('hidden');
       }
@@ -2394,16 +2408,6 @@
         showToast(`쇼릴 영상 ${items.length}개가 루프 목록에 적용되었습니다.`);
       });
     }
-
-    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
-      toggleSound();
-      const srVids = document.querySelectorAll('.sr-video-layer');
-      if (srVids.length > 0) {
-        srVids.forEach(v => { v.muted = !state.soundOn; });
-      } else if (getShowreelItems().some(it => it.type === 'youtube')) {
-        renderHomeShowreel();
-      }
-    });
 
     function toggleFullscreen() {
       const box = document.getElementById('hero-showreel-box');
