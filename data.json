@@ -540,27 +540,6 @@
       ]
     },
     {
-      "id": "proj-1795697643138",
-      "title": "탄지로의 노래 ㅣ 감미녀【Cover】",
-      "client": "Virtual 감미녀",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://youtu.be/6xt95tSVcxw?si=OxM_ickTMuZQuZus",
-      "desc": "",
-      "process": [],
-      "publishedAt": "2026-01-31",
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
       "id": "proj-1795697618177",
       "title": "비밀스러운 일이 하고 싶어｜夕立のりぼん Korean COVER",
       "client": "진태서 ENVYKANA",
@@ -2633,7 +2612,7 @@
       "publishedAt": "2021-02-28",
       "createdAt": 1795999876000,
       "mainCategories": [
-        "pv"
+        "mv"
       ]
     },
     {
@@ -2655,29 +2634,6 @@
       "process": [],
       "publishedAt": "2020-12-21",
       "createdAt": 1795999872000,
-      "mainCategories": [
-        "mv"
-      ]
-    },
-    {
-      "id": "proj-pl-bNxsG1ZqjY8",
-      "title": "【푸른새싹 X 키디】 꼭두각시 피에로 X 망가진 피에로 (からくりピエロ X 壊れたピエロ)",
-      "client": "푸른새싹 official",
-      "tools": [
-        "After Effects"
-      ],
-      "tags": [
-        "pd",
-        "motion",
-        "compositing"
-      ],
-      "videoType": "youtube",
-      "videoSource": "https://www.youtube.com/watch?v=bNxsG1ZqjY8",
-      "featured": false,
-      "desc": "",
-      "process": [],
-      "publishedAt": "2020-12-11",
-      "createdAt": 1795999871000,
       "mainCategories": [
         "mv"
       ]
