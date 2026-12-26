@@ -1,6 +1,29 @@
 {
   "projects": [
     {
+      "id": "proj-1798317041870",
+      "title": "SeeU Re:Voice | 50mang쏘망 - 장산범(Copycat) (feat. 시유) | New Voice",
+      "client": "SeeU",
+      "tools": [
+        "After Effects"
+      ],
+      "mainCategories": [
+        "mv"
+      ],
+      "tags": [
+        "compositing",
+        "2d_animating",
+        "editing"
+      ],
+      "videoType": "youtube",
+      "videoSource": "https://youtu.be/smQ7YgwZCIw?si=UQTgKUir_e_7sZR0",
+      "featured": false,
+      "publishedAt": "2026-12-18",
+      "createdAt": 1798317041870,
+      "desc": "",
+      "process": []
+    },
+    {
       "id": "proj-1796749661692",
       "title": "[트릭컬 리바이브 🎬 테마극장] 심연으로 밝히는 너의 오로라",
       "client": "EPIDGames",
