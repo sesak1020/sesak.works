@@ -52,6 +52,9 @@
       width: 100vw !important;
       border-radius: 0 !important;
     }
+    html.reorder-active { scroll-behavior: auto !important; }
+    .work-card { contain: layout style; }
+    .drop-target-outline { outline: 2px solid #7FADE0; outline-offset: -2px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-ink text-surface antialiased selection:bg-brand selection:text-ink">
@@ -2474,7 +2477,8 @@
         state.categoryOrders[key] = state.projects.map(p => p.id);
       }
       const orderArr = state.categoryOrders[key];
-      state.projects.forEach(p => { if (!orderArr.includes(p.id)) orderArr.push(p.id); });
+      const missingIds = state.projects.map(p => p.id).filter(id => !orderArr.includes(id));
+      if (missingIds.length > 0) orderArr.unshift(...missingIds);
 
       const from = orderArr.indexOf(dragId);
       const to = orderArr.indexOf(dropId);
@@ -2487,6 +2491,8 @@
 
     document.getElementById('btn-reorder-mode').addEventListener('click', () => {
       state.reorderMode = !state.reorderMode;
+      document.documentElement.classList.toggle('reorder-active', state.reorderMode);
+      if (!state.reorderMode) stopDragAutoScroll();
       const btn = document.getElementById('btn-reorder-mode');
       const lbl = document.getElementById('label-reorder-mode');
       btn.classList.toggle('bg-brand', state.reorderMode);
@@ -2685,8 +2691,9 @@
           const ia = orderArr.indexOf(a.id);
           const ib = orderArr.indexOf(b.id);
           if (ia !== -1 && ib !== -1) return ia - ib;
-          if (ia !== -1) return -1;
-          if (ib !== -1) return 1;
+          if (ia === -1 && ib === -1) return (b.createdAt || 0) - (a.createdAt || 0);
+          if (ia === -1) return -1;
+          return 1;
         }
         return 0;
       });
@@ -2781,7 +2788,7 @@
         const isFeat = !!proj.featured;
         return `
           <article data-id="${proj.id}" ${canReorderWorks ? 'draggable="true"' : ''}
-            class="group ${canReorderWorks ? 'cursor-grab active:cursor-grabbing border-dashed' : 'cursor-pointer'} rounded-lg bg-white/90 border ${isFeat ? 'border-brand' : 'border-surface/12'} overflow-hidden hover:border-brand/70 transition-colors duration-200 flex flex-col">
+            class="work-card group ${canReorderWorks ? 'cursor-grab active:cursor-grabbing border-dashed select-none' : 'cursor-pointer hover:border-brand/70 transition-colors duration-200'} rounded-lg bg-white/90 border ${isFeat ? 'border-brand' : 'border-surface/12'} overflow-hidden flex flex-col">
             <div class="relative aspect-video w-full overflow-hidden bg-navy flex items-center justify-center">
               ${proj.videoType === 'youtube' && extractYoutubeId(proj.videoSource)
                 ? `<img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${extractYoutubeId(proj.videoSource)}/hqdefault.jpg" alt="${proj.title}" class="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-85" />`
@@ -2833,35 +2840,54 @@
           card.addEventListener('dragstart', (e) => {
             draggedProjId = pid;
             e.dataTransfer.effectAllowed = 'move';
+            if (e.dataTransfer.setData) e.dataTransfer.setData('text/plain', pid);
             card.classList.add('opacity-40');
           });
           card.addEventListener('dragend', () => {
             draggedProjId = null;
             card.classList.remove('opacity-40');
+            clearActiveDropCard();
+            stopDragAutoScroll();
           });
           card.addEventListener('dragover', (e) => {
             if (!draggedProjId || draggedProjId === pid) return;
             e.preventDefault();
-            card.classList.add('ring-2', 'ring-accent');
-          });
-          card.addEventListener('dragleave', () => {
-            card.classList.remove('ring-2', 'ring-accent');
+            e.dataTransfer.dropEffect = 'move';
+            setActiveDropCard(card);
           });
           card.addEventListener('drop', (e) => {
             e.preventDefault();
-            card.classList.remove('ring-2', 'ring-accent');
-            if (draggedProjId && draggedProjId !== pid) reorderProjectByDrop(draggedProjId, pid);
+            clearActiveDropCard();
+            const srcId = draggedProjId;
+            draggedProjId = null;
+            stopDragAutoScroll();
+            if (srcId && srcId !== pid) reorderProjectByDrop(srcId, pid);
           });
         }
       });
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons({ nameAttr: 'data-lucide', attrs: {}, root: grid });
     }
 
-    // Auto-scroll viewport when dragging cards/tags near top or bottom edges
+    // Smooth, instant auto-scroll viewport when dragging cards/tags near top or bottom edges
+    let activeDropCard = null;
+    function setActiveDropCard(el) {
+      if (activeDropCard === el) return;
+      if (activeDropCard) activeDropCard.classList.remove('drop-target-outline');
+      activeDropCard = el;
+      if (activeDropCard) activeDropCard.classList.add('drop-target-outline');
+    }
+    function clearActiveDropCard() {
+      if (activeDropCard) {
+        activeDropCard.classList.remove('drop-target-outline');
+        activeDropCard = null;
+      }
+    }
+
     let dragScrollClientY = null;
     let dragScrollRaf = null;
     function stopDragAutoScroll() {
       dragScrollClientY = null;
+      clearActiveDropCard();
       if (dragScrollRaf) {
         cancelAnimationFrame(dragScrollRaf);
         dragScrollRaf = null;
@@ -2872,27 +2898,31 @@
         dragScrollRaf = null;
         return;
       }
-      const topThreshold = 190;
-      const bottomThreshold = window.innerHeight - 170;
-      if (dragScrollClientY > 0 && dragScrollClientY < topThreshold) {
-        const ratio = (topThreshold - dragScrollClientY) / topThreshold;
-        window.scrollBy(0, -(Math.ceil(ratio * 48) + 12));
-      } else if (dragScrollClientY > bottomThreshold) {
-        const ratio = Math.min(1, (dragScrollClientY - bottomThreshold) / 170);
-        window.scrollBy(0, Math.ceil(ratio * 48) + 12);
+      const edgeZone = 140;
+      const vh = window.innerHeight;
+      let dy = 0;
+      if (dragScrollClientY > 0 && dragScrollClientY < edgeZone) {
+        const t = (edgeZone - dragScrollClientY) / edgeZone;
+        dy = -Math.round(6 + t * t * 24);
+      } else if (dragScrollClientY > vh - edgeZone && dragScrollClientY < vh) {
+        const t = (dragScrollClientY - (vh - edgeZone)) / edgeZone;
+        dy = Math.round(6 + t * t * 24);
+      }
+      if (dy !== 0) {
+        window.scrollBy({ top: dy, left: 0, behavior: 'instant' });
       }
       dragScrollRaf = requestAnimationFrame(tickDragAutoScroll);
     }
     document.addEventListener('dragover', (e) => {
       if (!draggedProjId && !draggedTagKey) return;
-      e.preventDefault();
-      dragScrollClientY = e.clientY;
+      if (e.clientY > 0) dragScrollClientY = e.clientY;
       if (!dragScrollRaf) {
         dragScrollRaf = requestAnimationFrame(tickDragAutoScroll);
       }
     });
     document.addEventListener('dragend', stopDragAutoScroll);
     document.addEventListener('drop', stopDragAutoScroll);
+    window.addEventListener('blur', stopDragAutoScroll);
 
     function openProjectModal(projectId) {
       const proj = state.projects.find(p => p.id === projectId);
@@ -3493,8 +3523,9 @@
         }
         showToast(`"${title}" 수정 완료`);
       } else {
+        const newProjId = 'proj-' + Date.now();
         state.projects.unshift({
-          id: 'proj-' + Date.now(),
+          id: newProjId,
           title,
           client,
           tools,
@@ -3510,6 +3541,18 @@
             ...(wipNote ? [{ label: 'WIP · BREAKDOWN', title: '제작 과정 노트', note: wipNote }] : []),
             ...state.pendingWipMedia.map(m => ({ label: m.mediaType === 'video' ? 'WIP · VIDEO' : 'WIP · IMAGE', title: m.fileName || '첨부 자료', note: '', mediaType: m.mediaType, mediaSrc: m.mediaSrc }))
           ]
+        });
+        Object.keys(state.categoryOrders || {}).forEach(k => {
+          const arr = state.categoryOrders[k];
+          if (!Array.isArray(arr)) return;
+          const belongs = k === '__ALL__'
+            || (k.startsWith('main:') && mainCategories.includes(k.slice(5)))
+            || tags.includes(k);
+          if (belongs) {
+            const idx = arr.indexOf(newProjId);
+            if (idx !== -1) arr.splice(idx, 1);
+            arr.unshift(newProjId);
+          }
         });
         showToast(`"${title}" 추가됨`);
       }
